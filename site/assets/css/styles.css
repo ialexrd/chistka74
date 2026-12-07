@@ -266,21 +266,20 @@ button{ font-family: inherit; cursor: pointer; }
 .related-list a:hover{ border-color: var(--color-primary); color: var(--color-primary-dark); }
 
 /* ---------- Footer ---------- */
-.site-footer{ background: #10192b; color: #b7c3d6; padding: 54px 0 26px; margin-top: 20px; }
-.footer-grid{ display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 34px; border-bottom: 1px solid #24304a; }
-.footer-logo{ display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px; margin-bottom: 12px; }
-.site-footer h4{ color: #fff; font-size: 14px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.site-footer{ background: #fff; color: #344054; padding: 54px 0 26px; margin-top: 20px; border-top: 1px solid #e5e9ef; }
+.footer-grid{ display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 34px; border-bottom: 1px solid #e5e9ef; }
+.footer-logo{ display: flex; align-items: center; gap: 10px; color: #18212f; font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+.site-footer h4{ color: #18212f; font-size: 14px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .04em; }
 .site-footer p{ font-size: 13.5px; }
-.site-footer a{ font-size: 13.5px; color: #b7c3d6; }
-.site-footer a:hover{ color: #fff; }
+.site-footer a{ font-size: 13.5px; color: #344054; }
+.site-footer a:hover{ color: #151d2b; text-decoration: underline; }
 .footer-links li{ margin-bottom: 9px; }
-.footer-bottom{ display: flex; justify-content: space-between; gap: 12px; padding-top: 22px; font-size: 12.5px; flex-wrap: wrap; color: #7d8aa3; }
+.footer-bottom{ display: flex; justify-content: space-between; gap: 12px; padding-top: 22px; font-size: 12.5px; flex-wrap: wrap; color: #667085; }
 .footer-social{ display: flex; gap: 10px; }
 .footer-social{ gap: 12px; }
 .footer-social a{ width: 40px; height: 40px; display: block; border-radius: 10px; overflow: hidden; transition: transform .15s; }
 .footer-social a:hover{ transform: translateY(-2px); }
 .footer-social img{ width: 40px; height: 40px; display: block; }
-.footer-social .footer-social-vk{ width:auto; padding:0 12px; display:flex; align-items:center; border:1px solid currentColor; font-weight:700; }
 
 /* ---------- Sticky mobile call bar ---------- */
 .sticky-cta{
@@ -320,8 +319,9 @@ button{ font-family: inherit; cursor: pointer; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
   .hero-cta-row .hero-call{ flex:1 1 100%; }
-  .hero-messengers{ justify-content:center; }
-  .hero-messengers .btn{ flex:1 1 0; min-width:0; padding:10px; }
+  .hero-messengers{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-messengers .btn{ min-width:0; padding:10px; }
+  .hero-messengers .btn:nth-child(3){ grid-column:1 / -1; }
   .hero-photo img{ max-height: 420px; object-fit: cover; object-position: center 30%; }
   .section{ padding: 40px 0; }
   .steps, .grid-3, .grid-4, .grid-2{ grid-template-columns: 1fr; }
@@ -914,7 +914,7 @@ body.page-inner{ background: #eef1f5; }
 
 /* Подвал: районы и города одной строкой над нижней линией */
 .footer-grid{ border-bottom: 0; padding-bottom: 0; }
-.footer-districts{ justify-content: space-between; margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid #24304a; }
+.footer-districts{ justify-content: space-between; margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid #e5e9ef; }
 .footer-districts .chip{ font-size: 13px; padding: 7px 14px; }
 @media (max-width: 1100px){ .footer-districts{ justify-content: flex-start; gap: 8px; } }
 
@@ -1039,6 +1039,8 @@ html{ touch-action: manipulation; }
 .btn-primary:hover,.svc-btn:hover,.svc-card:hover .svc-btn{background:#efcb00;color:#181818}
 .btn-accent{background:#ffe000;color:#181818}
 .footer-logo img{background:#fff;padding:6px;border-radius:4px;width:160px;height:auto}
+.site-footer a.btn-green{background:#ffe000;color:#181818}
+.site-footer a.btn-green:hover{background:#efcb00;color:#181818;text-decoration:none}
 .logo--img img{width:140px;height:auto}
 @media(max-width:900px){.logo--img img{width:126px;height:auto}}
 @media(max-width:420px){.logo--img img{width:116px;height:auto}}

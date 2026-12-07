@@ -1415,7 +1415,7 @@ def footer(current_path=""):
         <div class="footer-social">
           <a href="{SITE["telegram"]}" target="_blank" rel="noopener" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="40" height="40" loading="lazy"></a>
           <a href="{SITE["max"]}" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="40" height="40" loading="lazy"></a>
-          <a href="{SITE["vk"]}" class="footer-social-vk" target="_blank" rel="noopener">ВКонтакте</a>
+          <a href="{SITE["vk"]}" target="_blank" rel="noopener" aria-label="Написать во ВКонтакте"><img src="{asset("assets/img/icon-vk.svg")}" alt="" width="40" height="40" loading="lazy"></a>
         </div>
       </div>
       <div>
@@ -1908,6 +1908,7 @@ def hero_cta(order_href="#zayavka"):
         <div class="hero-messengers">
           <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="24" height="24"> Telegram</a>
           <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="" width="24" height="24"> MAX</a>
+          <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-vk.svg")}" alt="" width="24" height="24"> ВКонтакте</a>
         </div>
       </div>"""
 
