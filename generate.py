@@ -386,12 +386,12 @@ svc(
 svc(
     slug="stulev", icon="chair", nav="Химчистка стульев", acc="химчистку стульев", h1="Химчистка стульев на дому в Челябинске",
     title="Химчистка стульев в Челябинске — цена от 300 ₽/шт | скидка на комплект",
-    description="Выездная химчистка тканевых, кожаных и барных стульев в Челябинске. Скидки при заказе от 6 стульев. Быстрая сушка, без разводов и усадки ткани.",
+    description="Выездная химчистка тканевых, кожаных и барных стульев в Челябинске. Рассчитаем стоимость комплекта по фото. Быстрая сушка, без разводов и усадки ткани.",
     lead="Чистим комплекты стульев для дома, кафе и офиса — с выездом и скидкой за объём.",
     price_from="300",
     intro=[
         "Обеденные стулья пачкаются быстрее другой мебели: еда, напитки, локти на столе — и через несколько месяцев светлая обивка теряет вид. Мы чистим как одиночные стулья, так и целые комплекты — для дома, ресторанов, кафе и переговорных комнат.",
-        "При заказе комплекта от 6 стульев действует скидка, а выезд мастера рассчитан так, чтобы обработать группу стульев за одно посещение — без задержек и без демонтажа обивки.",
+        "За один выезд можем почистить комплект стульев без демонтажа обивки.",
     ],
     problems=[
         "Пятна от еды и напитков на сиденье", "Засаленность на спинке и подлокотниках",
@@ -409,7 +409,6 @@ svc(
         ("Стул с тканевой обивкой", "от 300 ₽/шт"),
         ("Стул кожаный / экокожа", "от 350 ₽/шт"),
         ("Барный стул", "от 350 ₽/шт"),
-        ("Комплект от 6 стульев", "скидка 10%"),
         ("Комплект от 12 стульев (кафе, офис)", "скидка 15%"),
     ],
     price_note="Для заведений общепита и офисов возможен расчёт по договору — уточняйте у менеджера.",
@@ -562,7 +561,6 @@ svc(
     price_rows=[
         ("Офисное кресло (от 5 шт в заказе)", "от 450 ₽/шт"),
         ("Диван в переговорную / ресепшн", "от 1400 ₽"),
-        ("Мебель в офисе", "от 500 ₽/м²"),
         ("Комплексный выезд по договору", "индивидуально"),
     ],
     price_note="Для постоянных корпоративных клиентов действуют индивидуальные условия и скидка при регулярном обслуживании.",
@@ -1410,7 +1408,7 @@ def footer(current_path=""):
     <div class="footer-grid">
       <div>
         <div class="footer-logo"><img src="{asset("assets/img/logo-74.png")}" alt="{esc(SITE["short_name"])}" width="860" height="200"></div>
-        <p>{esc(SITE["tagline"])}. Работаем по {esc(SITE["city"])} и области, выезд мастера в день обращения.</p>
+        <p>{esc(SITE["tagline"])}. Работаем в Челябинске. Время выезда согласуем при заказе.</p>
         <div class="footer-social">
           <a href="{SITE["vk"]}" target="_blank" rel="noopener" aria-label="Написать во ВКонтакте">ВКонтакте</a>
         </div>
@@ -1694,7 +1692,7 @@ def order_form_panel(preselect_slug=None):
 
 PRICE_CTA = "Рассчитать стоимость с учётом скидки"
 PRICE_HEADING = "Узнайте стоимость чистки с учётом скидки"
-PRICE_LEAD = "Оставьте телефон. Мы перезвоним, уточним, что нужно почистить, и назовём стоимость с учётом скидки."
+PRICE_LEAD = "Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам во ВКонтакте для точного расчёта."
 
 def order_dark_inner(prefix, title_tag="h2", title_id="", modal=False):
     """Тёмный блок заявки: преимущества слева, форма справа. Используется
@@ -1707,8 +1705,8 @@ def order_dark_inner(prefix, title_tag="h2", title_id="", modal=False):
         <ul class="order-checks">
           <li>{icon("check", 18)}<span>Выезд по Челябинску</span></li>
           <li>{icon("check", 18)}<span>Оплата после результата</span></li>
-          <li>{icon("check", 18)}<span>Срочный выезд сегодня — при заказе до 15:00</span></li>
-          <li>{icon("check", 18)}<span>Работаем ежедневно с 9:00 до 21:00</span></li>
+          <li>{icon("check", 18)}<span>Возможен выезд в день заказа</span></li>
+          <li>{icon("check", 18)}<span>Время выезда согласуем при заказе</span></li>
         </ul>
       </div>
       <div class="order-card">
@@ -1885,7 +1883,7 @@ def quiz_block(preselect=None, bento=False):
         <li>{icon("check", 18)}<span>Учитываем вид мебели, обивку, пятна и запахи</span></li>
         <li>{icon("check", 18)}<span>Финальную стоимость менеджер рассчитает по реальным фотографиям вашей мебели</span></li>
       </ul>
-      <div class="quiz-gift">{icon("spark", 20)} <span><b>−10% на первый заказ</b> за прохождение калькулятора</span></div>
+      <div class="quiz-gift">{icon("spark", 20)} <span><b>Промокод СТАРТ — скидка 15%</b> на первый заказ</span></div>
     </div>
     <div class="quiz card" data-quiz='{esc(json.dumps(config, ensure_ascii=False))}'>
       <noscript><p>Калькулятор работает с включённым JavaScript. <a href="#zayavka">Оставьте заявку</a>, и мы посчитаем стоимость сами.</p></noscript>
@@ -2246,7 +2244,7 @@ def render_service_page(s):
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">{icon("drop", 15)} Выезд в {esc(SITE["city"])} и области — в день обращения</span>
+      <span class="eyebrow">{icon("drop", 15)} Выезд по Челябинску — по записи</span>
       <h1>{esc(s["h1"])}</h1>
       <p class="hero-lead">{esc(s["lead"])}</p>
       {hero_cta()}
@@ -2330,7 +2328,7 @@ def render_service_page(s):
       <h2>{PRICE_HEADING}</h2>
       <p>{PRICE_LEAD}</p>
       <div class="badge-list">
-        <span class="badge">{icon("clock",14)} Выезд в день обращения</span>
+        <span class="badge">{icon("clock",14)} Возможен выезд в день заказа</span>
         <span class="badge">{icon("shield",14)} Гарантия результата</span>
         <span class="badge">{icon("leaf",14)} Безопасно для детей и животных</span>
       </div>
@@ -2452,11 +2450,11 @@ def home_parts():
 <section class="hero hero-main">
   <div class="container">
     <div class="hero-banner">
-      {hero_picture("assets/img/vyezdnaya-himchistka-mebeli-chistka74", "Мастер выездной химчистки чистит кресло у клиента дома в Челябинске")}
+      {hero_picture("assets/img/vyezdnaya-himchistka-mebeli-chistka74", "Мастер выездной химчистки чистит кресло у клиента дома")}
       <div class="hero-banner-body">
         <span class="eyebrow">{icon("mappin", 15)} {esc(SITE["city"])} и область</span>
         <h1>Выездная химчистка мягкой мебели в Челябинске</h1>
-        <p class="hero-lead">Чистим диваны, матрасы, стулья, кухонные уголки и мебель прямо у вас дома — без вывоза мебели. Свой профессиональный экстракционный пылесос, сертифицированная химия, выезд в день обращения.</p>
+        <p class="hero-lead">Чистим диваны, матрасы, кресла, стулья и кухонные уголки прямо у вас дома — без вывоза мебели. Свой профессиональный экстракционный пылесос, сертифицированная химия, выезд в день обращения.</p>
         {hero_cta()}
         <div class="hero-trust">
           <div class="trust-item"><span class="dot">{gicon("shield", 28)}</span>Гарантия на работы</div>
@@ -2591,7 +2589,7 @@ def home_parts():
         <div class="bento-card why-card"><div class="why-icon">{gicon("truck",28)}</div><h3>Выезд к вам</h3><p>Приезжаем со своим оборудованием — не нужно вывозить мебель или ехать в химчистку.</p></div>
         <div class="bento-card why-card"><div class="why-icon">{gicon("leaf",28)}</div><h3>Безопасная химия</h3><p>Сертифицированные средства без резкого запаха — безопасны для детей, аллергиков и животных.</p></div>
         <div class="bento-card why-card"><div class="why-icon">{gicon("shield",28)}</div><h3>Гарантия на работы</h3><p>Если результат вас не устроит, вернёмся и переделаем проблемный участок.</p></div>
-        <div class="bento-card why-card"><div class="why-icon">{gicon("clock",28)}</div><h3>Выезд в день обращения</h3><p>В большинстве случаев мастер приезжает в течение нескольких часов после заявки.</p></div>
+        <div class="bento-card why-card"><div class="why-icon">{gicon("clock",28)}</div><h3>Возможен выезд в день заказа</h3><p>Согласуем удобное время после обращения. Возможен выезд в день заказа.</p></div>
       </div>
       <div class="bento-head ba-head">
         <span class="bento-label">До и после</span>
@@ -2627,8 +2625,8 @@ document.querySelectorAll('.ba').forEach(function(el){{
     <div class="bento-panel">
       <div class="bento-head">
         <span class="bento-label">География выезда</span>
-        <h2>Работаем по всему Челябинску и области</h2>
-        <p class="bento-sub">Выезжаем в любой район города, а также в ближайшие города региона.</p>
+        <h2>Выезжаем по Челябинску</h2>
+        <p class="bento-sub">Выезжаем по районам города. Поездку за пределы Челябинска согласуем отдельно.</p>
       </div>
       <div class="geo-grid">
         <div class="bento-card geo-card">
@@ -2636,12 +2634,7 @@ document.querySelectorAll('.ba').forEach(function(el){{
           <h3>Районы Челябинска</h3>
           <ul class="geo-list">{geo_pills([d.replace(" район", "") for d in city_d])}</ul>
         </div>
-        <div class="bento-card geo-card">
-          <div class="why-icon">{gicon("truck",28)}</div>
-          <h3>Города области</h3>
-          <ul class="geo-list">{geo_pills(region_d)}</ul>
-          <a class="geo-all" href="geografiya.html">Все города области {icon("chevron", 14)}</a>
-        </div>
+
         <div class="bento-card geo-card geo-cta">
           <h3>Не нашли свой район?</h3>
           <p>Уточните по телефону — скорее всего, мы всё равно приедем.</p>
@@ -2768,8 +2761,6 @@ def render_uslugi():
     <div class="related-list">{link_list(others, lambda x: x["nav"])}</div>
     <div class="section-head left" style="margin-top:36px;"><span class="tag">Запахи</span><h2>Устранение запахов</h2></div>
     <div class="related-list">{link_list(odors, lambda x: x["nav"])}</div>
-    <div class="section-head left" style="margin-top:36px;"><span class="tag">Города области</span><h2>Химчистка мебели в Челябинской области</h2></div>
-    <div class="related-list">{link_list(GEO_PAGES, lambda x: x["city"])}</div>
   </div>
 </section>
 """
@@ -2778,7 +2769,7 @@ def render_uslugi():
     return path, page_shell(
         path,
         "Все услуги химчистки мебели в Челябинске — полный список и цены | " + SITE["short_name"],
-        "Услуги выездной химчистки мебели в Челябинске: диваны, матрасы, стулья, кухонные уголки, офисная мебель, мебель в кафе и для бизнеса, мебель, выведение запахов.",
+        "Услуги выездной химчистки мебели в Челябинске: диваны, матрасы, кресла, стулья, кухонные уголки и выведение запахов.",
         body,
         schemas,
     )
@@ -2906,7 +2897,7 @@ def render_kontakty():
     districts = f"""
 <div class="section-head left" style="margin-top:40px;">
   <span class="tag">География выезда</span>
-  <h2>Работаем по этим районам и городам</h2>
+  <h2>Работаем по районам Челябинска</h2>
 </div>
 <div class="chip-row">{"".join(f'<span class="chip">{icon("mappin",13)} {esc(d)}</span>' for d in SITE["districts"])}</div>
 """
@@ -2920,7 +2911,7 @@ def render_kontakty():
     return path, page_shell(
         path,
         "Контакты — химчистка мебели в Челябинске | " + SITE["short_name"],
-        "Телефон, ВКонтакте и форма заявки для заказа выездной химчистки мебели в Челябинске. Работаем ежедневно, выезд в день обращения.",
+        "Телефон и ВКонтакте для заказа выездной химчистки мебели в Челябинске. Время выезда согласуем при заказе.",
         body,
         schemas,
     )
@@ -3158,7 +3149,7 @@ def render_raboty():
         </div>"""
         vsub = ""
     more = info_cards([
-        ("sofa", "Узнать цену на свою мебель", "Ответьте на несколько вопросов в калькуляторе и получите скидку 10% на первый заказ.", "index.html#kalkulyator", "Рассчитать стоимость"),
+        ("sofa", "Узнать цену на свою мебель", "Ответьте на несколько вопросов в калькуляторе и получите скидку 15% по промокоду СТАРТ.", "index.html#kalkulyator", "Рассчитать стоимость"),
         ("shield", "Если результат не устроил", "Сообщите нам. Приедем и оценим ситуацию повторно.", "garantii.html", "Наши гарантии"),
         ("spark", "Отзывы клиентов", "Что пишут о чистке клиенты из Челябинска и области.", "otzyvy.html", "Читать отзывы"),
     ])
@@ -3194,9 +3185,8 @@ def render_akcii():
     path = "akcii.html"
     bc = [("Главная", "index.html"), ("Акции", None)]
     cards = info_cards([
-        ("spark", "−10% на первый заказ", "Пройдите калькулятор стоимости на сайте или оставьте заявку через форму — скидка 10% на первую химчистку.", "index.html#kalkulyator", "Рассчитать стоимость"),
-        ("truck", "Бесплатный выезд по Челябинску", "Стоимость выезда уточним при заказе. Стоимость выезда в другие города области назовём заранее.", "geografiya.html", "География выезда"),
-        ("leaf", "Скидка на комплект стульев", "При чистке от 6 стульев скидка 10%, от 12 стульев — 15%. Удобно для кухни, кафе и офиса.", service_filename("stulev"), "Химчистка стульев"),
+        ("spark", "Промокод СТАРТ — скидка 15%", "Пройдите калькулятор стоимости на сайте или оставьте заявку через форму — скидка 15% по промокоду СТАРТ.", "index.html#kalkulyator", "Рассчитать стоимость"),
+        ("truck", "Выезд по Челябинску", "Время и стоимость выезда уточним при заказе.", "geografiya.html", "География выезда"),
         ("shield", "Условия для бизнеса", "Для гостиниц, посуточных квартир, кафе и офисов с регулярной чисткой — индивидуальные условия и скидка за объём.", service_filename("mebeli-dlya-biznesa"), "Мебель для бизнеса"),
     ])
     note = prose(["Скидки не суммируются, если не оговорено иное. Условия акций уточняйте у менеджера при заявке, мы зафиксируем итоговую цену до начала работ."])
@@ -3253,7 +3243,7 @@ def render_geografiya():
     bc = [("Главная", "index.html"), ("География выезда", None)]
     city_d = [d for d in SITE["districts"] if d.endswith("район")]
     pills = "".join(f'<li class="geo-pill">{icon("mappin",14)} {esc(d)}</li>' for d in city_d)
-    chistka74 = f'<div class="bento-card geo-card"><div class="why-icon">{gicon("mappin",28)}</div><h3>Районы Челябинска</h3><p>Выезд по городу бесплатный, обычно приезжаем в день обращения.</p><ul class="geo-list">{pills}</ul></div>'
+    chistka74 = f'<div class="bento-card geo-card"><div class="why-icon">{gicon("mappin",28)}</div><h3>Районы Челябинска</h3><p>Время и условия выезда уточняйте при заказе.</p><ul class="geo-list">{pills}</ul></div>'
     cards = []
     for g in GEO_PAGES:
         when = {"near": "в день обращения или на следующий", "resort": "в день обращения или на следующий", "far": "по предварительной записи"}[g["kind"]]

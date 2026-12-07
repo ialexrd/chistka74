@@ -250,7 +250,7 @@
           html += '<div class="quiz-number"><button type="button" class="quiz-step-btn" data-delta="-1">−</button>' +
             '<input type="number" min="1" max="' + (isQty ? 100 : 1000) + '" value="' + (isQty ? st.qty : st.area) + '" data-num>' +
             '<button type="button" class="quiz-step-btn" data-delta="1">+</button><span>' + (isQty ? 'шт' : 'м²') + '</span></div>';
-          html += '<p class="quiz-hint">' + (isQty ? 'От 6 стульев скидка 10%, от 12 стульев 15%.' : 'Минимальный заказ ' + rub(it.min) + '.') + '</p>';
+          html += '<p class="quiz-hint">' + (isQty ? 'Стоимость комплекта уточним по фото.' : 'Минимальный заказ ' + rub(it.min) + '.') + '</p>';
           html += '<div class="quiz-nav"><button type="button" class="btn btn-ghost" data-back>Назад</button><button type="button" class="btn btn-primary" data-next>Далее</button></div>';
         }
       } else if (name === 'material') {
@@ -276,13 +276,13 @@
       } else {
         var p = price();
         html += '<h3>Предварительная стоимость</h3><div class="quiz-summary">' + summary() + '</div>' +
-          '<div class="quiz-price"><span class="quiz-price-old">' + range(p[0], p[1]) + '</span><span class="quiz-price-new">' + range(r10(p[0] * 0.9), r10(p[1] * 0.9)) + '</span></div>' +
-          '<p class="quiz-hint">Цена со скидкой 10% на первый заказ. Финальную стоимость менеджер рассчитает по реальным фотографиям вашей мебели.</p>' +
+          '<div class="quiz-price"><span class="quiz-price-old">' + range(p[0], p[1]) + '</span><span class="quiz-price-new">' + range(r10(p[0] * 0.85), r10(p[1] * 0.85)) + '</span></div>' +
+          '<p class="quiz-hint">Цена со скидкой 15% по промокоду СТАРТ. Финальную стоимость менеджер рассчитает по реальным фотографиям вашей мебели.</p>' +
           '<form class="quiz-form" data-quiz-form><div class="form-row">' +
           '<div class="field"><label>Имя</label><input name="name" type="text" placeholder="Как к вам обращаться" required></div>' +
           '<div class="field"><label>Телефон</label><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div></div>' +
           '<label class="consent"><input type="checkbox" name="consent" checked required> <span>Я согласен (-а) с <a href="politika-konfidencialnosti" target="_blank">политикой конфиденциальности в отношении пользовательских данных</a> и даю свое <a href="soglasie-na-obrabotku-personalnyh-dannyh" target="_blank">согласие на обработку персональных данных</a></span></label>' +
-          '<div class="form-gift">Получите скидку 10% на первый заказ</div>' +
+          '<div class="form-gift">Промокод СТАРТ — скидка 15%</div>' +
           '<button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>' +
           '<div class="form-success"></div></form>' +
           '<button type="button" class="quiz-restart" data-restart>Пересчитать</button>';
@@ -332,7 +332,7 @@
       sendLead({
         form: 'Заявка из калькулятора',
         details: summary(),
-        price: range(p[0], p[1]) + ', со скидкой 10%: ' + range(r10(p[0] * 0.9), r10(p[1] * 0.9)),
+        price: range(p[0], p[1]) + ', со скидкой 15%: ' + range(r10(p[0] * 0.85), r10(p[1] * 0.85)),
         name: form.querySelector('[name="name"]').value,
         phone: phone.value
       }, form.querySelector('.form-success'), form);
@@ -486,7 +486,7 @@
   // (отказ действует со следующей страницы).
   var consent = store('cookie_consent');
   if (consent !== 'necessary') startAnalytics();
-  if (consent !== 'all' && consent !== 'necessary') cookieBanner();
+  if (CFG.ym && consent !== 'all' && consent !== 'necessary') cookieBanner();
 })();
 
 /* Нижнее меню: показываем, когда на экране появляется блок услуг */
