@@ -1,226 +1,166 @@
 {
  "404.html": {
   "date": "2026-12-07",
-  "hash": "b92160601e24f5a0587bb5ed0fdbd093005e061f"
+  "hash": "1fe38e4d3b780871226e381dd8e7ac640b1c7928"
  },
  "akcii.html": {
   "date": "2026-12-07",
-  "hash": "79b5d8736fca7370b05bd59c77fee5246de3e93f"
+  "hash": "6afd2405ee16c941fa73fc0bdd7904e7aea4dd07"
  },
  "ceny.html": {
   "date": "2026-12-07",
-  "hash": "7e7bccdf19c4f78d31b11d32fec612e8b7dd52fb"
+  "hash": "609a8c781500e87ce9bca703547eaab08a3d1bef"
  },
  "garantii.html": {
   "date": "2026-12-07",
-  "hash": "fe48ad3382bc07bd6129a0bd11aee90877ac4efe"
+  "hash": "5f10bc04274f5fdf949c2526ecd7ad6c214a7586"
  },
  "geografiya.html": {
   "date": "2026-12-07",
-  "hash": "2d1892e528039d82ddc599ba51d84f32e11fd01e"
+  "hash": "2f7fd2e897f3ee0baf77b240a2fc4830c6a138cd"
  },
  "himchistka-divana.html": {
   "date": "2026-12-07",
-  "hash": "3b28f94963a159818a75c3577fc57abaea46489c"
+  "hash": "2edf577bf3432845df54821e280041c4d1887ed4"
  },
  "himchistka-kolyaski.html": {
   "date": "2026-12-07",
-  "hash": "6d39bf41c6d2094cef92a98ac0855b5ea8e8e5b6"
- },
- "himchistka-kovrolina.html": {
-  "date": "2026-12-07",
-  "hash": "a1d6e7fec4142a5fcec6241c750cc9ff0ca8487a"
+  "hash": "ea8ddf91f66fbd0cf721caaccbe6a026ad24fd85"
  },
  "himchistka-kozhanogo-divana.html": {
   "date": "2026-12-07",
-  "hash": "27861e71e769aeba52e9ff1699f106c8ccfd6160"
+  "hash": "58996bdc3d4476aa8f1ba4f2e23ec44ea43bdce9"
  },
  "himchistka-kresla.html": {
   "date": "2026-12-07",
-  "hash": "4c6fd5eab2cbac6b38cf66574614b6e44b2b4e2a"
+  "hash": "1b0b79c5edb881dd3f40b7138452e125576bbdb5"
  },
  "himchistka-krovati.html": {
   "date": "2026-12-07",
-  "hash": "131cf9e2016fc3c78363ad0096eba42a11168622"
+  "hash": "2041dfac3b9973d2828430f919a4b6ba2b6ef9d9"
  },
  "himchistka-kuhonnogo-ugolka.html": {
   "date": "2026-12-07",
-  "hash": "6adf0d1ab2e1ad1a6b2d52b98eddc99fb95fed52"
+  "hash": "737ca9d3c3f42ee7620fc3c4248e03d244e1306e"
  },
  "himchistka-matrasa.html": {
   "date": "2026-12-07",
-  "hash": "1a2c459743ecaeb629f3f759403252e0c0ebacc6"
- },
- "himchistka-mebeli-bagrationovsk.html": {
-  "date": "2026-12-07",
-  "hash": "a8581ea69b9db84d2ca0245f3131e4f2a668296f"
- },
- "himchistka-mebeli-baltiysk.html": {
-  "date": "2026-12-07",
-  "hash": "75b93e0f433799245f7ee57e134b8409827c0259"
- },
- "himchistka-mebeli-chernyahovsk.html": {
-  "date": "2026-12-07",
-  "hash": "f00a413c417dd945a7c1eff896e666451cfd7210"
+  "hash": "c68f328ebd2d4f9c518cfbea6e11fedc07ae104e"
  },
  "himchistka-mebeli-dlya-biznesa.html": {
   "date": "2026-12-07",
-  "hash": "32a8fa794dec64cce6c7b836bae1e02fea368b94"
- },
- "himchistka-mebeli-gurevsk.html": {
-  "date": "2026-12-07",
-  "hash": "955bffc3db9ae84b6ad91000ad4ef5b57ca0dc53"
- },
- "himchistka-mebeli-gusev.html": {
-  "date": "2026-12-07",
-  "hash": "452a936f9b2813dd9bb06a5c27a7b29c328416fc"
- },
- "himchistka-mebeli-pionerskiy.html": {
-  "date": "2026-12-07",
-  "hash": "756354dac71597a141edff45ead2a6466552a389"
- },
- "himchistka-mebeli-polessk.html": {
-  "date": "2026-12-07",
-  "hash": "bec4cd98a2aa195e07b32dde0b7bd7b024941f92"
- },
- "himchistka-mebeli-sovetsk.html": {
-  "date": "2026-12-07",
-  "hash": "ad5f8a8c1cdac8c4efd6632de6c80e7b6ec98ac7"
- },
- "himchistka-mebeli-svetlogorsk.html": {
-  "date": "2026-12-07",
-  "hash": "b1f7288a43766530ef0b40f1f325a186e171ad96"
- },
- "himchistka-mebeli-svetlyy.html": {
-  "date": "2026-12-07",
-  "hash": "a5acea0c8e66db596678fe689b7e184bbff48144"
+  "hash": "35abdcc95e79a04235c4984bf695c68869fbc881"
  },
  "himchistka-mebeli-v-kafe-i-restoranah.html": {
   "date": "2026-12-07",
-  "hash": "d89c5602f709b93aefd3ef97be50e0a9849f4e8e"
- },
- "himchistka-mebeli-yantarnyy.html": {
-  "date": "2026-12-07",
-  "hash": "89190fde4770943dbf92e086f0808a564d1c3842"
- },
- "himchistka-mebeli-zelenogradsk.html": {
-  "date": "2026-12-07",
-  "hash": "56eb1f5e100cd16cc0a2e8c2b988e1c801136e45"
+  "hash": "95c043675209cd92a1dfbbcd6463fadc26921caa"
  },
  "himchistka-ofisnoy-mebeli.html": {
   "date": "2026-12-07",
-  "hash": "2d635d7c1929019f8d7a68ce0cda743091faa10e"
+  "hash": "f35adf81cb4b4704c56ca52941a06b6f46cc87ae"
  },
  "himchistka-podushek.html": {
   "date": "2026-12-07",
-  "hash": "d706a1b5e23bd3801fbea4229a9c8676ea3e8818"
+  "hash": "4fe6f2bc2a7b76d40cd194a4803591ff0e82f29a"
  },
  "himchistka-pufika.html": {
   "date": "2026-12-07",
-  "hash": "9bd48ccfefdd348d850dc4ded108d55f9244ebbf"
+  "hash": "a0c32bb19007cc9bb653fa954deccc8cc5c5e7a4"
  },
  "himchistka-shtor.html": {
   "date": "2026-12-07",
-  "hash": "9df1108b5ead5a4b5a2a316479ebc24162994f5b"
+  "hash": "049053c3e0cebb749a3e00fa8cd85333db32198a"
  },
  "himchistka-stulev.html": {
   "date": "2026-12-07",
-  "hash": "fe220cb89f214eb74aaa5e312d02ceeffcf94e16"
+  "hash": "32dd52f5acbea78c1bedec4bbf3910a8712e4689"
  },
  "himchistka-uglovogo-divana.html": {
   "date": "2026-12-07",
-  "hash": "d3ae72eedd1a754d89f67cb33af12a778b1fda0b"
+  "hash": "ebfe15a0606de279a12b45829e4e5a4dc63e83d0"
  },
  "index.html": {
   "date": "2026-12-07",
-  "hash": "50c84f975b432cd51403b8982b803237aa8c4ce8"
+  "hash": "e3a89bb80dc560202b52d0429fe092127224389b"
  },
  "kak-pochistit-divan-v-domashnih-usloviyah.html": {
   "date": "2026-12-07",
-  "hash": "d16ff82a67aebc8045254f83582df5c7b86bd54f"
+  "hash": "f8ba623f841348a9bdd511ea6b7e2f9c870ab3a6"
  },
  "kak-ubrat-zapah-koshachej-mochi.html": {
   "date": "2026-12-07",
-  "hash": "418e1137b98822e2b60ae5d1539e7b50455f6299"
+  "hash": "b682e93ee46d2c2be56493bcaf9c89d7232d8178"
  },
  "kak-ubrat-zapah-mochi-s-divana.html": {
   "date": "2026-12-07",
-  "hash": "e68df400a3c27afc28b2b8dc8c9e1d8edffd3eaa"
+  "hash": "ca9ed8df1ca4aa8cebf64c7f3a711be48578bb7a"
  },
  "karta-sajta.html": {
   "date": "2026-12-07",
-  "hash": "f4099b7c9bd63529fbdae5b54b0d49740f6b6c6e"
+  "hash": "becc69c357cdb99476a49ec4af42974ed8318bdf"
  },
  "kontakty.html": {
   "date": "2026-12-07",
-  "hash": "755379f53c979c8d32699fde91e365051a6fb071"
+  "hash": "1b85d978859d5f3be5b858261428aa6a11d42df7"
  },
  "nashi-raboty.html": {
   "date": "2026-12-07",
-  "hash": "5e4c663e402664c8d6a07eb91d28c5d85de9ab70"
+  "hash": "f336416377f9efa5d10dd0b60f0bedfbe976afc1"
  },
  "o-nas.html": {
   "date": "2026-12-07",
-  "hash": "ca80bdaa32bc9236506f52858ff9db37a90b507d"
+  "hash": "8a5aed3e6b2c6cf9086ffc6ac297e5cb86145c96"
  },
  "otzyvy.html": {
   "date": "2026-12-07",
-  "hash": "33275fa4579677d66fb88af61d9b3c0c114b65a2"
- },
- "politika-konfidencialnosti.html": {
-  "date": "2026-12-07",
-  "hash": "e41dfbf986ee3350b2d57076137df25ccee3c524"
- },
- "soglasie-na-obrabotku-personalnyh-dannyh.html": {
-  "date": "2026-12-07",
-  "hash": "1826e6546163a9f2d2243c7ecdc9b951df848070"
+  "hash": "39b0f1f85b1a0129fb312e4f3f4ba455572a92d2"
  },
  "spasibo.html": {
   "date": "2026-12-07",
-  "hash": "df714c91381bd1128eec0863688a07aa01d48de1"
+  "hash": "cb8792dffb43c727c41ab4db85c36b24ad993041"
  },
  "stati.html": {
   "date": "2026-12-07",
-  "hash": "66a92ff995d6b30a265a688d3965ca5b9f29a645"
+  "hash": "3164b2274f357c64ae6c010d7e8b8777c5316400"
  },
  "suhaya-himchistka-mebeli.html": {
   "date": "2026-12-07",
-  "hash": "e78f7ef7340f43b92eb7dbdd4ec3fda064c34b39"
+  "hash": "7f70b594cc5c4050397f637503640f7bf28f4abc"
  },
  "udalenie-nepriyatnogo-zapaha-s-mebeli.html": {
   "date": "2026-12-07",
-  "hash": "a7a6780d0d3755008a237490382170ca5737b8a7"
+  "hash": "cfefa6916257353234eb9d16391cba22ffc3f209"
  },
  "uslugi.html": {
   "date": "2026-12-07",
-  "hash": "09b45375d5cf101f59a4da394ca74d34f7630c0c"
+  "hash": "6d357c38cb54cfccd1fe18adcbc552eaf1c9e6cf"
  },
  "voprosy-i-otvety.html": {
   "date": "2026-12-07",
-  "hash": "e5011f5026e60afc4addeb9cd1ea383fb8ffcf3a"
+  "hash": "172a7fba136546b271e41084c046a02332e9a5ff"
  },
  "vyvedenie-pyaten-i-zapahov.html": {
   "date": "2026-12-07",
-  "hash": "a37a899e362a7fe2a5dc756d7b86f01cbecec95f"
+  "hash": "fb6be7e873d52d5338b64291289a658e25be8d55"
  },
  "vyvedenie-zapaha-koshki.html": {
   "date": "2026-12-07",
-  "hash": "ebb729bf9c42e30e73a2d57581260a6f889e5de3"
+  "hash": "58682131a9a999e5dfd805a8048d277b652e7910"
  },
  "vyvedenie-zapaha-mochi.html": {
   "date": "2026-12-07",
-  "hash": "20204efa2225aef875373c47d8189cfea0ef6b26"
+  "hash": "cf479cb6002ab965b1886edbb1975ed745bb85a3"
  },
  "vyvedenie-zapaha-sigaret.html": {
   "date": "2026-12-07",
-  "hash": "d9eddb89f0b5343c8423b0ee25ddb58441395179"
+  "hash": "65ecd8b592046f72d10f48704d63644f793e857c"
  },
  "vyvedenie-zapaha-sobaki.html": {
   "date": "2026-12-07",
-  "hash": "707395caea55c245c2ad6440c037aa3d03a6f825"
+  "hash": "66f727a5695c6dac5a4320c119cefd9f39bd7ea4"
  },
  "vyvedenie-zapaha-syrosti-i-pleseni.html": {
   "date": "2026-12-07",
-  "hash": "c0d2da6f89b9d36ee01f8974b41398018e28fc03"
+  "hash": "98f01451b76fb49f0f2429451359de498d05c97d"
  }
 }

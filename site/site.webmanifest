@@ -1,24 +1,14 @@
 {
-  "name": "Химчистка Мебели Калининград",
-  "short_name": "Чистка 39",
+  "name": "Чистка 74 — химчистка мягкой мебели",
+  "short_name": "Чистка 74",
   "description": "Выездная химчистка мягкой мебели и текстиля на дому и в офисе",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1868c1",
+  "theme_color": "#ffe000",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
     {
       "src": "favicon.svg",
       "sizes": "any",

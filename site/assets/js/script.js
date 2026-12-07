@@ -1,4 +1,4 @@
-// Химчистка Мебели Калининград — общий скрипт сайта
+// Чистка 74 — химчистка мебели — общий скрипт сайта
 (function () {
   'use strict';
 
@@ -91,10 +91,7 @@
   // Отправка заявок: POST на /lead.php (основной хостинг) → Telegram-бот.
   // Если сервер не ответил (например, сайт открыт с GitHub Pages), показываем
   // кнопки Telegram и MAX; текст заявки копируется, клиенту остаётся вставить.
-  var FALLBACK_CHATS = [
-    ['Telegram', 'https://t.me/+79323039722'],
-    ['MAX', 'https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8']
-  ];
+  var FALLBACK_CHATS = [['ВКонтакте', 'https://vk.com/chistka74']];
   var LEAD_LABELS = { service: 'Услуга', details: 'Что чистим', price: 'Предварительно', name: 'Имя', phone: 'Телефон', comment: 'Комментарий', source: 'Источник' };
 
   function sendLead(data, successBox, form) {
@@ -118,7 +115,7 @@
         var lines = [data.form];
         Object.keys(LEAD_LABELS).forEach(function (k) { if (data[k]) lines.push(LEAD_LABELS[k] + ': ' + data[k]); });
         var text = lines.join('\n');
-        successBox.innerHTML = 'Не получилось отправить заявку. Позвоните нам или напишите в мессенджер — текст заявки скопируем, останется вставить его в чат:' +
+        successBox.innerHTML = 'Для расчёта стоимости напишите нам во ВКонтакте. Текст заявки скопируем, останется вставить его в чат:' +
           FALLBACK_CHATS.map(function (c) {
             return '<a class="btn btn-primary btn-block" style="margin-top:10px" target="_blank" rel="noopener" href="' + c[1] + '">Написать в ' + c[0] + '</a>';
           }).join('');
@@ -131,13 +128,7 @@
       typograf(successBox);
     }
 
-    fetch('/lead.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (r) { return r.json(); })
-      .then(function (j) { done(!!(j && j.ok)); })
-      .catch(function () { done(false); });
+    done(false);
   }
 
   // Невидимое поле-ловушка для спам-ботов в каждой форме
