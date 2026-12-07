@@ -38,8 +38,8 @@ SITE = {
     # Ссылки на карточки в Яндекс Картах и 2ГИС — попадут в разметку (sameAs), когда появятся
     "yandex_maps": "", "gis2": "",
     "vk": "https://vk.com/chistka74",
-    "telegram": "https://t.me/+79323039722",
-    "max": "https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8",
+    "telegram": "https://t.me/chistka74",
+    "max": "https://max.ru/u/f9LHodD0cOI8q0u8XVR86141ey8b2GYkEohbRsD5NP2N695ohuKLVhB4ecY",
     "instagram": "#",
     "year_placeholder": "[ГГГГ]",
 }

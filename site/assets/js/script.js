@@ -90,8 +90,8 @@
 
   // GitHub Pages не принимает заявки: текст копируется при выборе канала связи.
   var FALLBACK_CHATS = [
-    ['Telegram', 'https://t.me/+79323039722'],
-    ['MAX', 'https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8'],
+    ['Telegram', 'https://t.me/chistka74'],
+    ['MAX', 'https://max.ru/u/f9LHodD0cOI8q0u8XVR86141ey8b2GYkEohbRsD5NP2N695ohuKLVhB4ecY'],
     ['ВКонтакте', 'https://vk.com/chistka74']
   ];
   var LEAD_LABELS = { service: 'Услуга', details: 'Что чистим', price: 'Предварительно', name: 'Имя', phone: 'Телефон', comment: 'Комментарий', source: 'Источник' };
