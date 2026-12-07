@@ -139,6 +139,9 @@ button{ font-family: inherit; cursor: pointer; }
 .hero h1{ font-size: clamp(28px, 4vw, 42px); margin-bottom: 16px; }
 .hero-lead{ font-size: 17.5px; color: var(--color-ink-soft); max-width: 56ch; margin-bottom: 26px; }
 .hero-cta-row{ display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.hero-messengers{ display:flex; align-items:center; gap:10px; flex:1 1 100%; }
+.hero-messengers .btn{ flex:0 1 auto; }
+.hero-call{ min-width:155px; }
 .hero-trust{ display: flex; gap: 22px; flex-wrap: wrap; margin-top: 8px; }
 .trust-item{ display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--color-ink); }
 .trust-item .dot{ width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -277,6 +280,7 @@ button{ font-family: inherit; cursor: pointer; }
 .footer-social a{ width: 40px; height: 40px; display: block; border-radius: 10px; overflow: hidden; transition: transform .15s; }
 .footer-social a:hover{ transform: translateY(-2px); }
 .footer-social img{ width: 40px; height: 40px; display: block; }
+.footer-social .footer-social-vk{ width:auto; padding:0 12px; display:flex; align-items:center; border:1px solid currentColor; font-weight:700; }
 
 /* ---------- Sticky mobile call bar ---------- */
 .sticky-cta{
@@ -315,6 +319,9 @@ button{ font-family: inherit; cursor: pointer; }
   .hero{ padding: 34px 0 40px; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
+  .hero-cta-row .hero-call{ flex:1 1 100%; }
+  .hero-messengers{ justify-content:center; }
+  .hero-messengers .btn{ flex:1 1 0; min-width:0; padding:10px; }
   .hero-photo img{ max-height: 420px; object-fit: cover; object-position: center 30%; }
   .section{ padding: 40px 0; }
   .steps, .grid-3, .grid-4, .grid-2{ grid-template-columns: 1fr; }
@@ -433,6 +440,7 @@ body.page-home{ background: #fff linear-gradient(#eef1f5, #eef1f5) no-repeat top
 .sticky-cta-home .btn-primary{ flex: 1.6 1 0; }
 .sticky-cta-home .btn-messenger{ flex: 1 1 0; gap: 6px; }
 .sticky-cta-home .btn-messenger img{ width: 22px; height: 22px; }
+.sticky-cta-home .btn-messenger{ flex:0 0 46px; width:46px; padding:9px; }
 @media (max-width: 860px){
   .hero-main > .container{ padding-left: 8px; padding-right: 8px; }
   .page-home .site-header .header-row{ width: calc(100% - 16px); }

@@ -88,10 +88,12 @@
     });
   }
 
-  // Отправка заявок: POST на /lead.php (основной хостинг) → Telegram-бот.
-  // Если сервер не ответил (например, сайт открыт с GitHub Pages), показываем
-  // кнопки Telegram и MAX; текст заявки копируется, клиенту остаётся вставить.
-  var FALLBACK_CHATS = [['ВКонтакте', 'https://vk.com/chistka74']];
+  // GitHub Pages не принимает заявки: текст копируется при выборе канала связи.
+  var FALLBACK_CHATS = [
+    ['Telegram', 'https://t.me/+79323039722'],
+    ['MAX', 'https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8'],
+    ['ВКонтакте', 'https://vk.com/chistka74']
+  ];
   var LEAD_LABELS = { service: 'Услуга', details: 'Что чистим', price: 'Предварительно', name: 'Имя', phone: 'Телефон', comment: 'Комментарий', source: 'Источник' };
 
   function sendLead(data, successBox, form) {
@@ -115,7 +117,7 @@
         var lines = [data.form];
         Object.keys(LEAD_LABELS).forEach(function (k) { if (data[k]) lines.push(LEAD_LABELS[k] + ': ' + data[k]); });
         var text = lines.join('\n');
-        successBox.innerHTML = 'Для расчёта стоимости напишите нам во ВКонтакте. Текст заявки скопируем, останется вставить его в чат:' +
+        successBox.innerHTML = 'Выберите удобный канал связи. Текст заявки скопируем — останется вставить его в чат:' +
           FALLBACK_CHATS.map(function (c) {
             return '<a class="btn btn-primary btn-block" style="margin-top:10px" target="_blank" rel="noopener" href="' + c[1] + '">Написать в ' + c[0] + '</a>';
           }).join('');

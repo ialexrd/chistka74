@@ -27,7 +27,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="favicon.svg?v=c740cd8f" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/css/styles.css?v=adc191fc">
+<link rel="stylesheet" href="assets/css/styles.css?v=7ee80420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -96,7 +96,11 @@
         
       <div class="hero-cta-row">
         <a href="#zayavka" class="btn btn-primary" data-popup-order>Рассчитать стоимость с учётом скидки</a>
-        <a href="https://vk.com/chistka74" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+        <a href="tel:+79123079400" class="btn btn-ghost hero-call" data-track-call><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 2A12 12 0 0014 16.5l2-2.5 5 2v3a2 2 0 01-2.2 2A17 17 0 014 5.2 2 2 0 016 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Позвонить</a>
+        <div class="hero-messengers">
+          <a href="https://t.me/+79323039722" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="assets/img/icon-telegram.png?v=d410c55b" alt="" width="24" height="24"> Telegram</a>
+          <a href="https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="assets/img/icon-max.png?v=3d2d584c" alt="" width="24" height="24"> MAX</a>
+        </div>
       </div>
         <div class="hero-trust">
           <div class="trust-item"><span class="dot"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gi809g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b58700"/><stop offset=".5" stop-color="#ffe000"/><stop offset="1" stop-color="#9a7300"/></linearGradient><linearGradient id="gi809w" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3ad"/><stop offset="1" stop-color="#ffe783"/></linearGradient><clipPath id="gi809c"><circle cx="16.8" cy="16.6" r="5.4"/></clipPath><filter id="gi809f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".8"/></filter></defs><g fill="url(#gi809g)"><path d="M10.5 2l7 2.9v5.4c0 5-3 8.5-7 10.2-4-1.7-7-5.2-7-10.2V4.9z"/></g><g fill="url(#gi809w)"><circle cx="16.8" cy="16.6" r="5.4"/></g><g clip-path="url(#gi809c)"><g fill="url(#gi809g)" filter="url(#gi809f)" opacity=".85"><path d="M10.5 2l7 2.9v5.4c0 5-3 8.5-7 10.2-4-1.7-7-5.2-7-10.2V4.9z"/></g></g><path d="M14.4 16.7l1.7 1.7 3.1-3.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>Гарантия на работы</div>
@@ -139,7 +143,7 @@
     <div class="bento-panel order-dark">
       <div class="order-dark-text">
         <h2>Узнайте стоимость чистки с учётом скидки</h2>
-        <p class="order-lead">Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам во ВКонтакте для точного расчёта.</p>
+        <p class="order-lead">Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам в Telegram, MAX или ВКонтакте для точного расчёта.</p>
         <ul class="order-checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выезд по Челябинску</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Оплата после результата</span></li>
@@ -158,7 +162,7 @@
             <input id="o-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
           </div>
           <button type="submit" class="btn btn-primary btn-block">Запросить расчёт</button>
-          <label class="consent" for="o-consent"><input type="checkbox" id="o-consent" name="consent" checked required> <span>При нажатии «Отправить» текст заявки копируется для отправки во ВКонтакте.</span></label>
+          <label class="consent" for="o-consent"><input type="checkbox" id="o-consent" name="consent" checked required> <span>Текст заявки скопируется для отправки в выбранный вами мессенджер.</span></label>
           <div class="form-success"></div>
         </form>
       </div>
@@ -174,7 +178,9 @@
         <div class="footer-logo"><img src="assets/img/logo-74.png?v=c000aea7" alt="Чистка 74" width="860" height="200"></div>
         <p>Выездная химчистка мягкой мебели и текстиля на дому и в офисе. Работаем в Челябинске. Время выезда согласуем при заказе.</p>
         <div class="footer-social">
-          <a href="https://vk.com/chistka74" target="_blank" rel="noopener" aria-label="Написать во ВКонтакте">ВКонтакте</a>
+          <a href="https://t.me/+79323039722" target="_blank" rel="noopener" aria-label="Написать в Telegram"><img src="assets/img/icon-telegram.png?v=d410c55b" alt="" width="40" height="40" loading="lazy"></a>
+          <a href="https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="assets/img/icon-max.png?v=3d2d584c" alt="" width="40" height="40" loading="lazy"></a>
+          <a href="https://vk.com/chistka74" class="footer-social-vk" target="_blank" rel="noopener">ВКонтакте</a>
         </div>
       </div>
       <div>
@@ -201,6 +207,8 @@
         <h4>Контакты</h4>
         <p><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 2A12 12 0 0014 16.5l2-2.5 5 2v3a2 2 0 01-2.2 2A17 17 0 014 5.2 2 2 0 016 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> <a href="tel:+79123079400">8 (912) 307-94-00</a></p>
         <p class="footer-msg"> <a href="https://vk.com/chistka74" target="_blank" rel="noopener">Написать в ВКонтакте</a></p>
+        <p class="footer-msg"><a href="https://t.me/+79323039722" target="_blank" rel="noopener">Написать в Telegram</a></p>
+        <p class="footer-msg"><a href="https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8" target="_blank" rel="noopener">Написать в MAX</a></p>
         <p><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> По предварительной записи</p>
         <p><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> г. Челябинск — выезд мастера на дом, в офис или на дачу</p>
         <a href="#zayavka" class="btn btn-green footer-order-btn" data-popup-order>Рассчитать стоимость с учётом скидки</a>
@@ -215,7 +223,8 @@
 </footer>
 <div class="sticky-cta sticky-cta-home">
   <a href="#zayavka" class="btn btn-primary" data-popup-order>Рассчитать стоимость</a>
-  <a href="https://vk.com/chistka74" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+  <a href="https://t.me/+79323039722" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в Telegram"><img src="assets/img/icon-telegram.png?v=d410c55b" alt="" width="22" height="22"></a>
+  <a href="https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в MAX"><img src="assets/img/icon-max.png?v=3d2d584c" alt="" width="22" height="22"></a>
 </div>
 
 <div class="order-modal" id="order-modal" hidden>
@@ -224,7 +233,7 @@
     <button type="button" class="order-modal-close" data-modal-close aria-label="Закрыть">&times;</button>
       <div class="order-dark-text">
         <h2 id="m-title">Для точного расчёта стоимости</h2>
-        <p class="order-lead">Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам во ВКонтакте для точного расчёта.</p>
+        <p class="order-lead">Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам в Telegram, MAX или ВКонтакте для точного расчёта.</p>
         <ul class="order-checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выезд по Челябинску</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Оплата после результата</span></li>
@@ -243,12 +252,12 @@
             <input id="m-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
           </div>
           <button type="submit" class="btn btn-primary btn-block">Запросить расчёт</button>
-          <label class="consent" for="m-consent"><input type="checkbox" id="m-consent" name="consent" checked required> <span>При нажатии «Отправить» текст заявки копируется для отправки во ВКонтакте.</span></label>
+          <label class="consent" for="m-consent"><input type="checkbox" id="m-consent" name="consent" checked required> <span>Текст заявки скопируется для отправки в выбранный вами мессенджер.</span></label>
           <div class="form-success"></div>
         </form>
       </div>
   </div>
 </div>
-<script src="assets/js/script.js?v=bd08eef6" defer></script>
+<script src="assets/js/script.js?v=7c08b96e" defer></script>
 </body>
 </html>

@@ -37,7 +37,10 @@ SITE = {
     "districts": ["Центральный район", "Калининский район", "Курчатовский район", "Ленинский район", "Металлургический район", "Советский район", "Тракторозаводский район"],
     # Ссылки на карточки в Яндекс Картах и 2ГИС — попадут в разметку (sameAs), когда появятся
     "yandex_maps": "", "gis2": "",
-    "vk": "https://vk.com/chistka74", "telegram": "", "max": "", "instagram": "#",
+    "vk": "https://vk.com/chistka74",
+    "telegram": "https://t.me/+79323039722",
+    "max": "https://max.ru/u/f9LHodD0cOJ1WI7v2AV8Dr6rBF7oEaKvQdY5tPAMSR5phBrhhIfH0vl_Fx8",
+    "instagram": "#",
     "year_placeholder": "[ГГГГ]",
 }
 
@@ -1410,7 +1413,9 @@ def footer(current_path=""):
         <div class="footer-logo"><img src="{asset("assets/img/logo-74.png")}" alt="{esc(SITE["short_name"])}" width="860" height="200"></div>
         <p>{esc(SITE["tagline"])}. Работаем в Челябинске. Время выезда согласуем при заказе.</p>
         <div class="footer-social">
-          <a href="{SITE["vk"]}" target="_blank" rel="noopener" aria-label="Написать во ВКонтакте">ВКонтакте</a>
+          <a href="{SITE["telegram"]}" target="_blank" rel="noopener" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="40" height="40" loading="lazy"></a>
+          <a href="{SITE["max"]}" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="40" height="40" loading="lazy"></a>
+          <a href="{SITE["vk"]}" class="footer-social-vk" target="_blank" rel="noopener">ВКонтакте</a>
         </div>
       </div>
       <div>
@@ -1437,6 +1442,8 @@ def footer(current_path=""):
         <h4>Контакты</h4>
         <p>{icon("phone", 15)} <a href="tel:{SITE["phone_tel"]}">{SITE["phone_display"]}</a></p>
         <p class="footer-msg"> <a href="{SITE["vk"]}" target="_blank" rel="noopener">Написать в ВКонтакте</a></p>
+        <p class="footer-msg"><a href="{SITE["telegram"]}" target="_blank" rel="noopener">Написать в Telegram</a></p>
+        <p class="footer-msg"><a href="{SITE["max"]}" target="_blank" rel="noopener">Написать в MAX</a></p>
         <p>{icon("clock", 15)} {esc(SITE["work_hours"])}</p>
         <p>{icon("mappin", 15)} {esc(SITE["address_text"])}</p>
         <a href="#zayavka" class="btn btn-green footer-order-btn" data-popup-order>{PRICE_CTA}</a>
@@ -1456,7 +1463,8 @@ def sticky_cta(current_path):
     if True:
         return f"""<div class="sticky-cta sticky-cta-home">
   <a href="#zayavka" class="btn btn-primary" data-popup-order>Рассчитать стоимость</a>
-  <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+  <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="22" height="22"></a>
+  <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="22" height="22"></a>
 </div>"""
     return f"""<div class="sticky-cta">
   <a href="tel:{SITE["phone_tel"]}" class="btn btn-primary" data-track-call>{icon("phone", 16)} Позвонить</a>
@@ -1516,12 +1524,12 @@ def local_business_schema():
         
         "priceRange": "по запросу",
         "currenciesAccepted": "RUB",
-        "sameAs": [v for v in (SITE["vk"], SITE["telegram"], SITE["vk"], SITE["instagram"], SITE.get("yandex_maps", ""), SITE.get("gis2", "")) if v.startswith("http")],
+        "sameAs": [v for v in (SITE["vk"], SITE["telegram"], SITE["max"], SITE["instagram"], SITE.get("yandex_maps", ""), SITE.get("gis2", "")) if v.startswith("http")],
         "parentOrganization": {"@id": SITE["domain"] + "/#organization"},
     }
 
 def organization_schema():
-    same = [v for v in (SITE["telegram"], SITE["vk"], SITE["vk"], SITE["instagram"]) if v.startswith("http")]
+    same = [v for v in (SITE["telegram"], SITE["max"], SITE["vk"], SITE["instagram"]) if v.startswith("http")]
     return {
         "@context": "https://schema.org", "@type": "Organization",
         "@id": SITE["domain"] + "/#organization",
@@ -1647,7 +1655,7 @@ def page_shell(path, title, description, body, schemas=None):
 # =========================================================================
 def consent_html(input_id):
     return (f'<label class="consent" for="{input_id}"><input type="checkbox" id="{input_id}" name="consent" checked required> '
-            f'<span>При нажатии «Отправить» текст заявки копируется для отправки во ВКонтакте.</span></label>')
+            f'<span>Текст заявки скопируется для отправки в выбранный вами мессенджер.</span></label>')
 
 def order_form_panel(preselect_slug=None):
     services = list(MAIN_SERVICES)
@@ -1692,7 +1700,7 @@ def order_form_panel(preselect_slug=None):
 
 PRICE_CTA = "Рассчитать стоимость с учётом скидки"
 PRICE_HEADING = "Узнайте стоимость чистки с учётом скидки"
-PRICE_LEAD = "Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам во ВКонтакте для точного расчёта."
+PRICE_LEAD = "Укажите, что нужно почистить. Текст заявки скопируется — отправьте его нам в Telegram, MAX или ВКонтакте для точного расчёта."
 
 def order_dark_inner(prefix, title_tag="h2", title_id="", modal=False):
     """Тёмный блок заявки: преимущества слева, форма справа. Используется
@@ -1805,10 +1813,10 @@ RELATED_GROUPS = [
     ["nepriyatnogo-zapaha", "zapaha-mochi", "zapaha-koshki", "zapaha-sobaki", "zapaha-sigaret",
      "zapaha-syrosti-i-pleseni", "pyatna-zapahi"],
 ]
-RELATED_ВКонтакте = 6
+RELATED_MAX = 6
 
 def related_slugs(s):
-    """Ручной список related + соседи по группе, без дублей, не больше RELATED_ВКонтакте."""
+    """Ручной список related + соседи по группе, без дублей, не больше RELATED_MAX."""
     out = []
     for slug in s["related"]:
         if slug != s["slug"] and slug in SERVICE_BY_SLUG and slug not in out:
@@ -1818,7 +1826,7 @@ def related_slugs(s):
             for slug in group:
                 if slug != s["slug"] and slug in SERVICE_BY_SLUG and slug not in out:
                     out.append(slug)
-    return out[:RELATED_ВКонтакте]
+    return out[:RELATED_MAX]
 
 def svc_more_block():
     """Строка ссылок на услуги, которых нет в карточках главной."""
@@ -1892,11 +1900,15 @@ def quiz_block(preselect=None, bento=False):
 """
 
 def hero_cta(order_href="#zayavka"):
-    """Кнопки первого экрана: заявка + мессенджеры ВКонтакте и ВКонтакте."""
+    """Кнопки первого экрана: расчёт, звонок и мессенджеры сети."""
     return f"""
       <div class="hero-cta-row">
         <a href="{order_href}" class="btn btn-primary" data-popup-order>{PRICE_CTA}</a>
-        <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+        <a href="tel:{SITE["phone_tel"]}" class="btn btn-ghost hero-call" data-track-call>{icon("phone", 18)} Позвонить</a>
+        <div class="hero-messengers">
+          <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="24" height="24"> Telegram</a>
+          <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="" width="24" height="24"> MAX</a>
+        </div>
       </div>"""
 
 def cta_banner(title_text="Готовы избавить мебель от пятен и запахов?", sub="Позвоните или напишите — рассчитаем стоимость и запишем мастера на удобное время."):
@@ -1908,7 +1920,8 @@ def cta_banner(title_text="Готовы избавить мебель от пя�
   </div>
   <div class="hero-cta-row" style="margin:0">
     <a href="tel:{SITE["phone_tel"]}" class="btn btn-ghost" data-track-call>{icon("phone", 17)} {SITE["phone_display"]}</a>
-    <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+    <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="24" height="24"> Telegram</a>
+    <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="" width="24" height="24"> MAX</a>
   </div>
 </div>
 """
@@ -2901,7 +2914,7 @@ def render_kontakty():
   <div class="container">
     <span class="eyebrow">{icon("mappin",15)} Контакты</span>
     <h1>Свяжитесь с нами</h1>
-    <p class="hero-lead">Звоните, пишите в ВКонтакте или оставьте заявку — согласуем удобное время выезда мастера.</p>
+    <p class="hero-lead">Звоните или пишите в Telegram, MAX и ВКонтакте — согласуем удобное время выезда мастера.</p>
       {hero_cta()}
   </div>
 </section>
@@ -2909,8 +2922,9 @@ def render_kontakty():
     info_cards = f"""
 <div class="grid grid-4">
   <div class="card"><div class="service-icon">{icon("phone",22)}</div><h3>Телефон</h3><p><a href="tel:{SITE["phone_tel"]}">{SITE["phone_display"]}</a></p></div>
-  <div class="card"><div class="service-icon"></div><h3>ВКонтакте</h3><p><a href="{SITE["vk"]}" target="_blank" rel="noopener">Написать в ВКонтакте</a></p></div>
-  <div class="card"><div class="service-icon">{icon("clock",22)}</div><h3>Режим работы</h3><p>{esc(SITE["work_hours"])}</p></div>
+  <div class="card"><div class="service-icon"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="26" height="26"></div><h3>Telegram</h3><p><a href="{SITE["telegram"]}" target="_blank" rel="noopener">Написать в Telegram</a></p></div>
+  <div class="card"><div class="service-icon"><img src="{asset("assets/img/icon-max.png")}" alt="" width="26" height="26"></div><h3>MAX</h3><p><a href="{SITE["max"]}" target="_blank" rel="noopener">Написать в MAX</a></p></div>
+  <div class="card"><div class="service-icon">ВК</div><h3>ВКонтакте</h3><p><a href="{SITE["vk"]}" target="_blank" rel="noopener">Написать в ВКонтакте</a></p></div>
 </div>
 """
     districts = f"""
@@ -2930,7 +2944,7 @@ def render_kontakty():
     return path, page_shell(
         path,
         "Контакты — химчистка мебели в Челябинске | " + SITE["short_name"],
-        "Телефон и ВКонтакте для заказа выездной химчистки мебели в Челябинске. Время выезда согласуем при заказе.",
+        "Телефон, Telegram, MAX и ВКонтакте для заказа выездной химчистки мебели в Челябинске. Время выезда согласуем при заказе.",
         body,
         schemas,
     )
@@ -2975,7 +2989,7 @@ POLICY_PURPOSES_TABLE = """
   <tr><th>Цель обработки</th><td>приём и обработка заявок на услуги химчистки, расчёт стоимости, согласование выезда мастера, заключение и исполнение договора оказания услуг</td></tr>
   <tr><th>Персональные данные</th><td>имя<br>номер телефона<br>адрес выезда мастера<br>сведения о мебели и загрязнениях, комментарий к заявке, фотографии (если Пользователь их отправил)<br>сведения об источнике перехода на веб-сайт (UTM-метки)</td></tr>
   <tr><th>Правовые основания</th><td>согласие субъекта персональных данных (п. 1 ч. 1 ст. 6 Закона о персональных данных)<br>заключение и исполнение договора, стороной которого является субъект персональных данных (п. 5 ч. 1 ст. 6 Закона о персональных данных)</td></tr>
-  <tr><th>Виды обработки персональных данных</th><td>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, уничтожение и обезличивание персональных данных<br>Связь с Пользователем по телефону и через мессенджеры (ВКонтакте, ВКонтакте)</td></tr>
+  <tr><th>Виды обработки персональных данных</th><td>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, уничтожение и обезличивание персональных данных<br>Связь с Пользователем по телефону и через Telegram, MAX и ВКонтакте</td></tr>
 </table></div>
 <div class="table-wrap"><table class="legal-table">
   <tr><th>Цель обработки</th><td>информирование Пользователя посредством отправки электронных писем</td></tr>
@@ -3301,7 +3315,9 @@ def render_spasibo():
       <p class="thanks-lead">Мы свяжемся с вами, чтобы уточнить детали и рассчитать стоимость.</p>
       <div class="thanks-cta">
         <a href="tel:{SITE["phone_tel"]}" class="btn btn-primary">{icon("phone", 18)} {esc(SITE["phone_display"])}</a>
-        <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"> ВКонтакте</a>
+        <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger">Telegram</a>
+        <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger">MAX</a>
+        <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger">ВКонтакте</a>
       </div>
       <p class="thanks-note">Если срочно, позвоните или напишите сами — ответим быстрее.</p>
     </div>
