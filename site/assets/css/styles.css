@@ -321,6 +321,7 @@ button{ font-family: inherit; cursor: pointer; }
   .hero{ padding: 34px 0 40px; }
   .hero-cta-row{ justify-content:center; gap:8px; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
+  .hero-actions > .hero-cta-row{ row-gap: 16px; margin-bottom: 32px; }
   .hero-actions .hero-cta-row .btn-primary{ min-width: 0; padding-inline: 12px; white-space: normal; text-align: center; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
   .hero-cta-row .hero-call{ display:inline-flex; flex:1 1 0; min-width:0; min-height:56px; padding:14px 8px; font-size:13px; }
