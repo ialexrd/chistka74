@@ -144,7 +144,7 @@ button{ font-family: inherit; cursor: pointer; }
 .hero-messenger:hover{ transform:translateY(-2px); }
 .hero-messenger:focus-visible{ outline:2px solid #111; outline-offset:3px; }
 .hero-messenger img{ width:45px; height:45px; display:block; object-fit:contain; }
-.hero-call{ min-width:155px; }
+.hero-call{ display:none; }
 .hero-trust{ display: flex; gap: 22px; flex-wrap: wrap; margin-top: 8px; }
 .trust-item{ display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--color-ink); }
 .trust-item .dot{ width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -319,10 +319,12 @@ button{ font-family: inherit; cursor: pointer; }
   .burger{ display: flex; }
   .header-phone{ display: none; }
   .hero{ padding: 34px 0 40px; }
+  .hero-cta-row{ justify-content:center; gap:8px; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
-  .hero-cta-row .hero-call{ flex:1 1 100%; }
-  .hero-messengers{ justify-content:center; }
+  .hero-cta-row .hero-call{ display:inline-flex; flex:0 0 auto; min-width:0; padding:10px 8px; font-size:13px; }
+  .hero-cta-row .hero-call svg{ width:16px; height:16px; }
+  .hero-messengers{ flex:0 0 auto; gap:8px; justify-content:flex-start; }
   .hero-photo img{ max-height: 420px; object-fit: cover; object-position: center 30%; }
   .section{ padding: 40px 0; }
   .steps, .grid-3, .grid-4, .grid-2{ grid-template-columns: 1fr; }
