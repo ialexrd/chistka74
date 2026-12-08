@@ -99,6 +99,7 @@ def icon(name, size=24, cls=""):
         "check": '<path d="M4 12.5l4.5 4.5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
         "phone": '<path d="M6 3h3l2 5-2.5 2A12 12 0 0014 16.5l2-2.5 5 2v3a2 2 0 01-2.2 2A17 17 0 014 5.2 2 2 0 016 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
         "clock": '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        "calendar": '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
         "shield": '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
         "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
         "leaf": '<path d="M5 19c8 0 13-5 13-14-9 0-14 5-14 14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 18c3-3 6-6 11-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
@@ -1916,6 +1917,14 @@ def hero_cta(order_href="#zayavka"):
         </div>
       </div>"""
 
+def hero_trust():
+    """Три преимущества в широкой нижней части первого экрана."""
+    return f"""<div class="hero-trust" aria-label="Наши преимущества">
+  <div class="trust-item"><span class="dot">{icon("shield", 58)}</span><span>Гарантия<br>на работы</span></div>
+  <div class="trust-item"><span class="dot">{icon("leaf", 58)}</span><span>Гипоаллергенная<br>химия</span></div>
+  <div class="trust-item"><span class="dot">{icon("calendar", 58)}</span><span>По предварительной<br>записи</span></div>
+</div>"""
+
 def cta_banner(title_text="Готовы избавить мебель от пятен и запахов?", sub="Позвоните или напишите — рассчитаем стоимость и запишем мастера на удобное время."):
     return f"""
 <div class="cta-banner">
@@ -2066,12 +2075,8 @@ def service_hero(s, crumbs=None):
         <h1>{esc(s["h1"])}</h1>
         <p class="hero-lead">{esc(s["lead"])}</p>
         {hero_cta()}
-        <div class="hero-trust">
-          <div class="trust-item"><span class="dot">{gicon("shield", 28)}</span>Гарантия на работы</div>
-          <div class="trust-item"><span class="dot">{gicon("leaf", 28)}</span>Гипоаллергенная химия</div>
-          <div class="trust-item"><span class="dot">{gicon("clock", 28)}</span>{esc(SITE["work_hours_short"])}</div>
-        </div>
       </div>
+      {hero_trust()}
     </div>
   </div>
 </section>
@@ -2492,12 +2497,8 @@ def home_parts():
         <h1>Выездная химчистка мягкой мебели в Челябинске</h1>
         <p class="hero-lead">Чистим диваны, матрасы, кресла, стулья и кухонные уголки прямо у вас дома — без вывоза мебели. Свой профессиональный экстракционный пылесос, сертифицированная химия, возможен выезд в день заказа.</p>
         {hero_cta()}
-        <div class="hero-trust">
-          <div class="trust-item"><span class="dot">{gicon("shield", 28)}</span>Гарантия на работы</div>
-          <div class="trust-item"><span class="dot">{gicon("leaf", 28)}</span>Гипоаллергенная химия</div>
-          <div class="trust-item"><span class="dot">{gicon("clock", 28)}</span>{esc(SITE["work_hours_short"])}</div>
-        </div>
       </div>
+      {hero_trust()}
     </div>
   </div>
 </section>

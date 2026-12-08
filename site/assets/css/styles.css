@@ -416,24 +416,32 @@ button{ font-family: inherit; cursor: pointer; }
 body.page-home{ background: #fff linear-gradient(#eef1f5, #eef1f5) no-repeat top / 100% 240px; }
 .page-home .site-header .header-row{ width: calc(100% - 40px); max-width: calc(var(--container) - 40px); background: rgba(255,255,255,.97); border-radius: 18px; padding: 12px 14px 12px 20px; box-shadow: 0 6px 24px rgba(20,35,60,.08); backdrop-filter: saturate(180%) blur(8px); }
 .hero-main{ background: #eef1f5; padding: 12px 0 14px; }
-.hero-banner{ position: relative; overflow: hidden; border-radius: 24px; min-height: 620px; display: flex; align-items: center; background: #3a3f46; }
+.hero-banner{ position: relative; overflow: hidden; border-radius: 24px; min-height: 620px; display: flex; flex-direction:column; align-items: stretch; justify-content:space-between; background: #3a3f46; }
+.hero-banner-bg{ position:absolute; inset:0; }
 .hero-banner-bg img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% -5.5vw; }
 .hero-banner::before{ content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,22,34,.72) 0%, rgba(14,22,34,.5) 38%, rgba(14,22,34,0) 62%); }
-.hero-banner-body{ position: relative; z-index: 2; padding: 56px 52px; max-width: 640px; color: #fff; }
+.hero-banner-body{ position: relative; z-index: 2; width:100%; padding: 56px 52px 30px; max-width: 640px; color: #fff; }
 .hero-banner .eyebrow{ background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(6px); }
 .hero-banner h1{ color: #fff; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -.01em; }
 .hero-banner .hero-lead{ color: rgba(255,255,255,.86); font-size: 16.5px; max-width: 48ch; }
 .hero-banner .btn-ghost{ background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.55); backdrop-filter: blur(6px); }
 .hero-banner .btn-ghost:hover{ background: rgba(255,255,255,.22); border-color: #fff; }
-.hero-banner .trust-item{ color: #fff; }
-.hero-banner .trust-item .dot{ background: rgba(255,255,255,.9); border-radius: 50%; }
-.hero-banner .trust-item .dot svg{ width: 22px; height: 22px; }
+.hero-banner .hero-trust{ position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; margin-top:auto; padding:28px clamp(24px,4vw,86px) 36px; background:linear-gradient(180deg,rgba(20,32,49,.92),#142031 32%); }
+.hero-banner .trust-item{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:14px; padding:4px 20px; text-align:center; color:#fff; font-size:clamp(18px,2vw,27px); font-weight:800; line-height:1.16; }
+.hero-banner .trust-item + .trust-item::before{ content:""; position:absolute; left:0; top:15%; width:1px; height:70%; background:rgba(255,255,255,.3); }
+.hero-banner .trust-item .dot{ display:grid; place-items:center; width:clamp(84px,8vw,112px); height:clamp(84px,8vw,112px); flex:none; color:#142031; background:linear-gradient(145deg,#fff1ad,#ffdf68); border-radius:50%; }
+.hero-banner .trust-item .dot svg{ width:52%; height:52%; }
 @media (max-width: 860px){
   .hero-main{ padding-top: 8px; }
-  .hero-banner{ min-height: 0; align-items: flex-end; border-radius: 20px; }
+  .hero-banner{ min-height: 0; border-radius: 20px; }
   .hero-banner-bg img{ height: 300px; bottom: auto; object-position: 80% 30%; }
   .hero-banner::before{ background: linear-gradient(180deg, rgba(14,22,34,0) 0, rgba(14,22,34,0) 170px, #1d2733 300px, #1d2733 100%); }
   .hero-banner-body{ padding: 270px 20px 26px; }
+  .hero-banner .hero-trust{ grid-template-columns:1fr; padding:12px 20px 22px; }
+  .hero-banner .trust-item{ flex-direction:row; gap:16px; padding:13px 0; text-align:left; font-size:16px; }
+  .hero-banner .trust-item + .trust-item::before{ left:0; top:0; width:100%; height:1px; }
+  .hero-banner .trust-item .dot{ width:56px; height:56px; }
+  .hero-banner .trust-item .dot svg{ width:30px; height:30px; }
 }
 
 /* ---------- Главная: без верхней синей панели; на телефоне — экран во всю ширину ---------- */
