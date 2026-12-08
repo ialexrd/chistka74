@@ -2101,8 +2101,10 @@ def service_hero(s, crumbs=None):
         <span class="eyebrow">{icon("mappin", 15)} {esc(s.get("eyebrow") or SITE["city"] + " и область")}</span>
         <h1>{esc(s["h1"])}</h1>
         <p class="hero-lead">{esc(s["lead"])}</p>
-        {hero_cta()}
-        {hero_trust()}
+        <div class="hero-actions">
+          {hero_cta()}
+          {hero_trust()}
+        </div>
       </div>
     </div>
   </div>
@@ -2529,8 +2531,10 @@ def home_parts():
         <span class="eyebrow">{icon("mappin", 15)} {esc(SITE["city"])} и область</span>
         <h1>Выездная химчистка мягкой мебели в Челябинске</h1>
         <p class="hero-lead">Чистим диваны, матрасы, кресла, стулья и кухонные уголки прямо у вас дома — без вывоза мебели. Свой профессиональный экстракционный пылесос, сертифицированная химия, возможен выезд в день заказа.</p>
-        {hero_cta()}
-        {hero_trust()}
+        <div class="hero-actions">
+          {hero_cta()}
+          {hero_trust()}
+        </div>
       </div>
     </div>
   </div>

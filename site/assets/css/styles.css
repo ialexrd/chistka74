@@ -321,6 +321,7 @@ button{ font-family: inherit; cursor: pointer; }
   .hero{ padding: 34px 0 40px; }
   .hero-cta-row{ justify-content:center; gap:8px; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
+  .hero-actions .hero-cta-row .btn-primary{ min-width: 0; padding-inline: 12px; white-space: normal; text-align: center; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
   .hero-cta-row .hero-call{ display:inline-flex; flex:1 1 0; min-width:0; min-height:56px; padding:14px 8px; font-size:13px; }
   .hero-cta-row .hero-call svg{ width:16px; height:16px; }
@@ -432,6 +433,12 @@ body.page-home{ background: #fff linear-gradient(#eef1f5, #eef1f5) no-repeat top
 .hero-banner .trust-item + .trust-item::before{ content:""; position:absolute; left:0; top:15%; width:1px; height:70%; background:rgba(255,255,255,.3); }
 .hero-banner .trust-item .dot{ display:grid; place-items:center; width:34px; height:34px; flex:none; color:#142031; background:linear-gradient(145deg,#fff1ad,#ffdf68); border-radius:50%; }
 .hero-banner .trust-item .dot svg{ width:20px; height:20px; }
+@media (min-width: 761px){
+  .hero-actions{ display: grid; grid-template-columns: max-content max-content; align-items: center; gap: 22px 12px; }
+  .hero-actions > .hero-cta-row{ display: contents; }
+  .hero-actions .hero-messengers{ grid-column: 2; }
+  .hero-banner .hero-actions .hero-trust{ grid-column: 1; margin-top: 0; }
+}
 @media (max-width: 860px){
   .hero-main{ padding-top: 8px; }
   .hero-banner{ min-height: 0; align-items:flex-end; border-radius: 20px; }
