@@ -3670,34 +3670,39 @@ def render_article(a):
     bc = [("Главная", "index.html"), ("Статьи", "stati.html"), (a["nav"], None)]
     s = SERVICE_BY_SLUG[a["related"]]
     body_html, toc = render_article_body(a["body"], a.get("links", ()))
-    price_context = (
-        "Цена от 400 ₽ относится к чистке одной стороны детского матраса."
-        if s["slug"] == "matrasa" else "Время выезда согласуем при заказе, цену назовём до начала работ."
-    )
-    service_card_html = f"""<div class="bento-card article-cta">
-        <div class="why-icon">{gicon(ARTICLE_ICONS.get(a["related"], "spark"), 28)}</div>
-        <h3>{esc(s["nav"])} от {esc(s["price_from"])} ₽</h3>
-        <p>{esc(price_context)}</p>
-        <a class="btn btn-primary btn-block" href="#zayavka">Оставить заявку</a>
-        <a class="info-card-link" href="{service_filename(s["slug"])}">Подробнее об услуге {icon("chevron", 15)}</a>
-      </div>"""
-    inner = f"""<div class="article-layout">
-      <aside class="article-aside">
-        <div class="bento-card article-toc"><h3>Содержание</h3><ol>{toc}</ol></div>
-        {service_card_html}
-      </aside>
-      <article class="article-body"><p class="article-meta">Обновлено <time datetime="{a["updated"]}">{ru_date(a["updated"])}</time> · {a["minutes"]} мин чтения</p>{body_html}</article>
-    </div>"""
+    article = f"""
+<section class="home-bento home-article">
+  <div class="container">
+    <div class="bento-panel">
+      <header class="article-heading">
+        <h1>{esc(a["h1"])}</h1>
+        <p class="article-intro">{esc(a["lead"])}</p>
+        <p class="article-meta">Обновлено <time datetime="{a["updated"]}">{ru_date(a["updated"])}</time> · {a["minutes"]} мин чтения</p>
+      </header>
+      <div class="article-layout">
+        <aside class="article-aside">
+          <nav class="bento-card article-toc" aria-labelledby="article-toc-title">
+            <h2 id="article-toc-title">Содержание</h2>
+            <ol>{toc}</ol>
+          </nav>
+        </aside>
+        <article class="article-body">{body_html}</article>
+      </div>
+    </div>
+  </div>
+</section>
+"""
     others = [x for x in ARTICLES if x is not a]
-    sections = [
-        bento_panel(f"Статья · {a['minutes']} мин чтения", "Что делать", inner, cls="home-article"),
-        bento_panel("Вопросы и ответы", "Коротко о главном", faq_block(a["faq"]), cls="home-faq"),
-        bento_panel("Услуги", "Если не получилось самому", related_block([s["slug"]] + related_slugs(s)[:5])),
-        bento_panel("Статьи", "Читайте также", article_cards(others)),
-    ]
-    return simple_page(path, a["title"], a["description"],
-        dict(slug=a["photo"], h1=a["h1"], lead=a["lead"], eyebrow="Полезные статьи"),
-        sections, bc, [article_schema(a), faq_schema(a["faq"])])
+    body = (
+        breadcrumbs_html(bc)
+        + article
+        + bento_panel("Вопросы и ответы", "Коротко о главном", faq_block(a["faq"]), cls="home-faq")
+        + bento_panel("Услуги", "Если не получилось самому", related_block([s["slug"]] + related_slugs(s)[:5]))
+        + bento_panel("Статьи", "Читайте также", article_cards(others))
+        + home_parts()["order"]
+    )
+    schemas = [breadcrumb_schema(bc), article_schema(a), faq_schema(a["faq"])]
+    return path, page_shell(path, a["title"], a["description"], body, schemas)
 
 def render_stati():
     path = "stati.html"

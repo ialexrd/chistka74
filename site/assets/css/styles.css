@@ -885,16 +885,16 @@ body.page-inner{ background: #eef1f5; }
 .main-nav .dropdown a{ white-space: nowrap; }
 
 /* Статьи */
+.article-heading{ max-width: 860px; margin-bottom: 24px; }
+.article-heading h1{ font-size: clamp(28px, 4vw, 46px); overflow-wrap: anywhere; }
+.article-intro{ color: var(--color-ink-soft); font-size: 17px; line-height: 1.6; }
 .article-layout{ display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
-.article-aside{ position: sticky; top: 100px; display: grid; gap: 16px; }
+.article-aside{ position: sticky; top: 100px; }
 .article-aside .bento-card{ min-height: 0; }
-.article-toc h3, .article-cta h3{ margin: 0 0 10px; font-size: 17px; }
+.article-toc h2{ margin: 0 0 10px; font-size: 17px; }
 .article-toc ol{ margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.4; }
 .article-toc a{ color: var(--color-ink-soft); }
 .article-toc a:hover{ color: var(--color-primary); }
-.article-cta p{ margin: 0 0 14px; color: var(--color-ink-soft); font-size: 14.5px; line-height: 1.5; }
-.article-cta h3{ margin-top: 12px; }
-.article-cta .info-card-link{ justify-content: center; }
 .article-body{ max-width: 760px; font-size: 17px; line-height: 1.7; color: var(--color-ink-soft); }
 .article-body h2{ margin: 36px 0 12px; font-size: 24px; line-height: 1.25; color: var(--color-ink); scroll-margin-top: 100px; }
 .article-body h2:first-child{ margin-top: 0; }
