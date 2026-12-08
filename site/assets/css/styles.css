@@ -439,9 +439,9 @@ body.page-home{ background: #fff linear-gradient(#eef1f5, #eef1f5) no-repeat top
 .sticky-cta-home{ gap: 8px; padding: 10px 10px; }
 .sticky-cta-home .btn{ padding-left: 12px; padding-right: 12px; font-size: 14.5px; white-space: nowrap; }
 .sticky-cta-home .btn-primary{ flex: 1.6 1 0; }
-.sticky-cta-home .btn-messenger{ flex: 1 1 0; gap: 6px; }
-.sticky-cta-home .btn-messenger img{ width: 22px; height: 22px; }
-.sticky-cta-home .btn-messenger{ flex:0 0 46px; width:46px; padding:9px; }
+.sticky-cta-home .sticky-messenger{ flex:0 0 54px; width:54px; height:54px; display:inline-flex; align-items:center; justify-content:center; background:none; border:0; padding:0; }
+.sticky-cta-home .sticky-messenger img{ display:block; width:54px; height:54px; object-fit:contain; }
+.sticky-cta-home .sticky-messenger:focus-visible{ outline:2px solid #111; outline-offset:2px; border-radius:12px; }
 @media (max-width: 860px){
   .hero-main > .container{ padding-left: 8px; padding-right: 8px; }
   .page-home .site-header .header-row{ width: calc(100% - 16px); }
@@ -795,7 +795,6 @@ body.page-inner{ background: #eef1f5; }
 }
 .sticky-cta.sticky-cta-home.is-visible{ transform: translateY(0); opacity: 1; pointer-events: auto; }
 .sticky-cta-home .btn{ box-shadow: 0 8px 22px rgba(20,35,60,.22); }
-.sticky-cta-home .btn-ghost{ background: #fff; }
 @media (prefers-reduced-motion: reduce){ .sticky-cta.sticky-cta-home{ transition: opacity .2s ease; } }
 
 /* --- Новые страницы: текстовый блок, карточки-инфо, города, отзывы списком --- */

@@ -1467,8 +1467,8 @@ def sticky_cta(current_path):
     if True:
         return f"""<div class="sticky-cta sticky-cta-home">
   <a href="#zayavka" class="btn btn-primary" data-popup-order>Рассчитать стоимость</a>
-  <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="22" height="22"></a>
-  <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="22" height="22"></a>
+  <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="sticky-messenger" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="54" height="54"></a>
+  <a href="{SITE["max"]}" target="_blank" rel="noopener" class="sticky-messenger" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="54" height="54"></a>
 </div>"""
     return f"""<div class="sticky-cta">
   <a href="tel:{SITE["phone_tel"]}" class="btn btn-primary" data-track-call>{icon("phone", 16)} Позвонить</a>
