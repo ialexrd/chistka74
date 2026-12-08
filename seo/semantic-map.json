@@ -4,11 +4,11 @@
   "rule": "один основной кластер на страницу; ковры и ковролин исключены",
   "pages": [
     {"path": "/", "intent": "общая услуга", "queries": ["химчистка мебели челябинск", "химчистка мягкой мебели челябинск", "химчистка мебели на дому челябинск"], "monthly_impressions": [47, 9, 8]},
-    {"path": "/himchistka-divana.html", "intent": "диваны", "queries": ["химчистка дивана челябинск", "чистка диванов челябинск", "химчистка диванов на дому челябинск", "чистка дивана на дому челябинск", "химчистка дивана челябинск цена"], "monthly_impressions": [120, 64, 54, 39, 17]},
-    {"path": "/himchistka-matrasa.html", "intent": "матрасы", "queries": ["химчистка матрасов челябинск", "химчистка матраса на дому челябинск"], "monthly_impressions": [41, 11]},
-    {"path": "/himchistka-stulev.html", "intent": "стулья", "queries": ["химчистка стульев челябинск"], "monthly_impressions": [5]},
-    {"path": "/himchistka-kresla.html", "intent": "кресла", "queries": ["химчистка кресла челябинск"], "monthly_impressions": [1]},
-    {"path": "/kak-pochistit-divan-v-domashnih-usloviyah.html", "intent": "информационный", "queries": ["как почистить диван"], "monthly_impressions": [69]},
-    {"path": "/kak-ubrat-zapah-mochi-s-divana.html", "intent": "информационный", "queries": ["как убрать запах мочи с дивана"], "monthly_impressions": [49]}
+    {"path": "/himchistka-divana/", "intent": "диваны", "queries": ["химчистка дивана челябинск", "чистка диванов челябинск", "химчистка диванов на дому челябинск", "чистка дивана на дому челябинск", "химчистка дивана челябинск цена"], "monthly_impressions": [120, 64, 54, 39, 17]},
+    {"path": "/himchistka-matrasa/", "intent": "матрасы", "queries": ["химчистка матрасов челябинск", "химчистка матраса на дому челябинск"], "monthly_impressions": [41, 11]},
+    {"path": "/himchistka-stulev/", "intent": "стулья", "queries": ["химчистка стульев челябинск"], "monthly_impressions": [5]},
+    {"path": "/himchistka-kresla/", "intent": "кресла", "queries": ["химчистка кресла челябинск"], "monthly_impressions": [1]},
+    {"path": "/stati/kak-pochistit-divan-v-domashnih-usloviyah/", "intent": "информационный", "queries": ["как почистить диван"], "monthly_impressions": [69]},
+    {"path": "/stati/kak-ubrat-zapah-mochi-s-divana/", "intent": "информационный", "queries": ["как убрать запах мочи с дивана"], "monthly_impressions": [49]}
   ]
 }

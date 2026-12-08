@@ -5,13 +5,18 @@
 Запуск: python3 generate.py
 Результат: статические html-файлы в ./site/
 """
+import argparse
 import os
 import re
-import glob
 import json
 import hashlib
 import html as htmlmod
 from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from site_urls import DEPLOYMENTS, output_file, public_path
+from articles_content import INK_GUIDE, MATTRESS_GUIDE, SEO_ARTICLES, STEAM_GUIDE, VACUUM_GUIDE
 
 from PIL import Image
 
@@ -29,7 +34,8 @@ SITE = {
     "phone_tel": "+79123079400",
     "email": "",
     # Адрес сайта без «/» на конце
-    "domain": "https://ialexrd.github.io/chistka74",
+    "domain": DEPLOYMENTS["github"],
+    "noindex": False,
     "city": "Челябинск",
     "address_text": "г. Челябинск — выезд мастера на дом, в офис или на дачу",
     "work_hours": "По предварительной записи",
@@ -223,14 +229,14 @@ def svc(**kw):
 
 svc(
     slug="divana", icon="sofa", nav="Химчистка дивана", acc="химчистку дивана", h1="Химчистка дивана на дому в Челябинске",
-    title="Химчистка дивана на дому в Челябинске — цена от 2000 ₽ | возможен выезд в день заказа",
-    description="Выездная химчистка дивана в Челябинске: удаляем пятна, запахи и пылевых клещей прямо у вас дома. Диван сохнет от 10 часов. Возможен выезд мастера в день заказа, гарантия результата.",
+    title="Химчистка диванов на дому в Челябинске — цены | Чистка74",
+    description="Чистим диваны на дому в Челябинске. Диван-книжка от 2500 ₽. Цена зависит от размера, обивки и пятен. Выезд по городу без доплаты.",
     lead="Профессиональная чистка тканевой и кожаной обивки диванов без вывоза из квартиры — сохраняем форму, цвет и структуру ткани.",
     price_from="2000",
     hero_img="hero-divan.webp",
     types=[
         ("Диван-книжка", "divan-knizhka.webp", "от 2500 ₽", "Состоит из двух частей, механизм «клик-кляк»."),
-        ("Диван еврокнижка", "divan-evroknizhka.webp", "от 3000 ₽", "Спинка состоит из двух и более подушек, при раскладывании спинка падает вперёд."),
+        ("Диван-еврокнижка", "divan-evroknizhka.webp", "от 3000 ₽", "Спинка состоит из двух и более подушек, при раскладывании спинка падает вперёд."),
         ("Прямой диван", "divan-pryamoy.webp", "от 3000 ₽", "Могут быть разные размеры и механизмы, спинка может состоять из нескольких съёмных подушек."),
         ("Угловой диван", "divan-uglovoy.webp", "от 3500 ₽", "Может быть разной длины, с разными механизмами раскладки, спинка может состоять из съёмных подушек."),
         ("П-образный диван", "divan-p-obrazny.webp", "от 5000 ₽", "Большая площадь обивки и несколько модулей."),
@@ -261,9 +267,12 @@ svc(
         ("П-образный диван", "от 5000 ₽"),
         ("Кожаная / экокожаная обивка", "+50% к стоимости"),
     ],
-    price_note="Финальная цена зависит от размера, типа обивки и степени загрязнения — фиксируется мастером на месте до начала работ.",
+    price_note="Цена зависит от размера, формы дивана, ткани и состояния обивки. По фото дадим предварительный расчёт. Мастер осмотрит диван и согласует итоговую стоимость до чистки.",
     faq=[
-        ("Сколько сохнет диван после химчистки?", "Обычно от 10 часов, зависит от ткани, наполнителя и влажности воздуха. Ускоряем сушку профессиональными турбинами, комнату лучше проветривать."),
+        ("Какие пятна могут остаться после чистки?", "Замытая кровь, суперклей и пятна многолетней давности могут удалиться не полностью. Мастер оценит результат по ткани и истории пятна до начала работы."),
+        ("Входит ли устранение запаха в цену?", "Целевую обработку запаха рассчитываем отдельно. Её стоимость и ожидаемый результат согласуем после осмотра."),
+
+        ("Сколько сохнет диван после химчистки?", "Обычно от 10 часов. На срок влияют обивка, толщина наполнителя, интенсивность обработки и проветривание. Садиться или спать на диване можно после полного высыхания. Пока он сохнет, не застилайте его и проветривайте комнату."),
         ("Не полиняет и не сядет ли ткань?", "Перед обработкой мы всегда тестируем состав на скрытом участке обивки (например, с обратной стороны подушки), чтобы исключить потерю цвета или усадку ткани."),
         ("Можно ли почистить диван с деревянными или кожаными вставками?", "Да, комбинированные материалы обрабатываются раздельно: для дерева и кожи используются отдельные щадящие средства, чтобы не повредить поверхность."),
         ("Нужно ли готовить диван к приезду мастера?", "Достаточно освободить диван от лишних вещей и постельного белья. Остальное — разборку подушек, доступ к раскладному механизму — мастер сделает сам."),
@@ -352,9 +361,9 @@ svc(
 
 svc(
     slug="matrasa", icon="bed", hero_img="hero-matras.webp", hide_intro=True, hide_steps=True, nav="Химчистка матраса", acc="химчистку матраса", h1="Химчистка матраса на дому в Челябинске",
-    title="Химчистка матраса в Челябинске на дому — цена от 900 ₽ | без просушки на солнце",
-    description="Профессиональная химчистка матраса на дому: удаление пятен, пылевых клещей и запахов, дезинфекция. Работаем в Челябинске, возможен выезд в день заказа, сушка от 10 часов.",
-    lead="Глубокая чистка матраса от пыли, пятен и клещей без переворачивания и выноса на улицу.",
+    title="Химчистка матрасов на дому в Челябинске — цены | Чистка74",
+    description="Чистим детские, односпальные и двуспальные матрасы на дому в Челябинске. Чистка одной стороны детского матраса от 400 ₽. Обработка запаха оплачивается отдельно.",
+    lead="Чистим матрасы на дому без вывоза. Можно заказать обработку одной или обеих сторон.",
     price_from="900",
     intro=[
         "Матрас — предмет, с которым мы контактируем по 7–8 часов каждый день, но чистят его реже всего. За 2–3 года использования в матрасе скапливается пыль, отмершие частицы кожи, пылевые клещи и их продукты жизнедеятельности — частая причина утренней заложенности носа и аллергии, особенно у детей.",
@@ -379,9 +388,12 @@ svc(
         ("Детский матрас, одна сторона", "от 400 ₽"),
         ("Удаление пятен биологического происхождения", "+300–500 ₽"),
     ],
-    price_note="Цены указаны за одну сторону матраса. Стоимость второй стороны и обработки загрязнений согласуем до начала чистки.",
+    price_note="Стоимость указана за одну сторону. Если нужно почистить обе стороны, согласуем расчёт до начала работы. Перед чисткой мастер оценит ткань и пятна.",
     faq=[
-        ("Не намокнет ли матрас насквозь?", "Нет, мы используем метод низкой влажности — количество воды минимально, а мощный экстрактор сразу удаляет остаточную влагу вместе с загрязнениями."),
+        ("Можно ли почистить матрас с обеих сторон?", "Да. В прайсе указана цена обработки одной стороны. Стоимость обеих сторон и дополнительного устранения запаха согласуем до начала работы."),
+        ("Когда можно застелить матрас после чистки?", "После полного высыхания. Обычно матрас сохнет от 10 часов. Время зависит от ткани и интенсивности обработки."),
+
+        ("Не намокнет ли матрас насквозь?", "Мастер подбирает количество влаги по типу матраса и собирает её экстрактором. После чистки матрасу нужно полностью высохнуть."),
         ("Подходит ли чистка для ортопедических и латексных матрасов?", "Да, для латекса и мемори-пены подбирается щадящий режим с уменьшенным количеством влаги, чтобы не повредить структуру наполнителя."),
         ("Уберёте ли вы жёлтые пятна пота, которым несколько лет?", "Застарелые пятна пота удаляются специальным окислительным составом — в большинстве случаев пятно значительно светлеет или исчезает полностью, но 100% гарантию на очень старые загрязнения дать сложно."),
         ("Как часто рекомендуется чистить матрас?", "Оптимально — раз в 6–12 месяцев для профилактики, а также сразу после болезни, протечки или появления пятен."),
@@ -1151,7 +1163,7 @@ svc(
 # Актуальные стартовые цены предоставлены владельцем 8 декабря 2026 года.
 # Матрасы оцениваются за одну сторону; итог зависит от ткани и загрязнения.
 LOCAL_PRICES = {
-    "divana": ("2500", [("Диван-книжка", "от 2500 ₽"), ("Диван-еврокнижка", "от 3000 ₽"), ("Угловой диван", "от 3500 ₽"), ("Большой диван", "от 5000 ₽"), ("П-образный диван", "от 5000 ₽")]),
+    "divana": ("2500", [("Диван-книжка", "от 2500 ₽"), ("Диван-еврокнижка", "от 3000 ₽"), ("Прямой диван", "от 3000 ₽"), ("Угловой диван", "от 3500 ₽"), ("Большой диван", "от 5000 ₽"), ("П-образный диван", "от 5000 ₽")]),
     "uglovogo-divana": ("3500", [("Угловой диван", "от 3500 ₽"), ("Большой диван", "от 5000 ₽"), ("П-образный диван", "от 5000 ₽")]),
     "matrasa": ("400", [("Детский матрас, одна сторона", "от 400 ₽"), ("Односпальный матрас, одна сторона", "от 900 ₽"), ("Двуспальный матрас, одна сторона", "от 1800 ₽")]),
     "kresla": ("500", [("Кресло", "от 500 ₽")]),
@@ -1313,18 +1325,33 @@ def _typo_chunk(chunk):
     parts = re.split(r"(<[^>]*>)", chunk)
     return "".join(p if p.startswith("<") else _typo_text(p) for p in parts)
 
+def route(path):
+    return public_path(path, article=urlsplit(path).path in ARTICLE_FILENAMES)
+
+def mounted_path(path):
+    return urlsplit(SITE["domain"]).path + route(path)
+
 def asset(path):
-    """Путь к файлу в site/ с ?v=<хэш содержимого>: после правки файла браузер не возьмёт старый из кэша."""
+    """Добавляет хэш содержимого, чтобы браузер получил обновлённый файл."""
     with open(os.path.join(OUT, path), "rb") as f:
-        return f"{path}?v={hashlib.md5(f.read()).hexdigest()[:8]}"
+        return f"{mounted_path(path)}?v={hashlib.md5(f.read()).hexdigest()[:8]}"
 
 def url(path):
-    return SITE["domain"] + ("/" if path == "index.html" else "/" + path)
+    return SITE["domain"] + route(path)
 
-_LINK_RE = re.compile(r'href="(?!https?:|//|#|mailto:|tel:)([A-Za-z0-9_-]+)\.html((?:#[^"]*)?)"')
+_LOCAL_HREF = re.compile(r'((?<![\w-])href=")([^"#]+(?:#[^"]*)?)(")')
 
-def clean_links(page_html):
-    return page_html
+def clean_links(page_html, path):
+    """Разрешает ссылки шаблонов относительно корня выбранного окружения."""
+    def replace(match):
+        prefix, href, suffix = match.groups()
+        parts = urlsplit(href)
+        if parts.scheme or parts.netloc or href.startswith("/"):
+            return match.group()
+        return prefix + mounted_path(href) + suffix
+    if path in ("404.html", "karta-sajta.html", "spasibo.html"):
+        page_html = page_html.replace('href="#zayavka"', 'href="index.html#zayavka"')
+    return _LOCAL_HREF.sub(replace, page_html)
 
 def service_filename(slug):
     s = SERVICE_BY_SLUG[slug]
@@ -1632,7 +1659,7 @@ def page_shell(path, title, description, body, schemas=None):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{url("assets/img/og-image.jpg")}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{'noindex' if SITE["noindex"] or path in ("404.html", "spasibo.html") else 'index'}, follow">
 <link rel="alternate" hreflang="ru" href="{canonical}">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
 {verification_meta()}<meta name="theme-color" content="#ffe000">
@@ -1646,7 +1673,7 @@ def page_shell(path, title, description, body, schemas=None):
 {schemas_html}
 {analytics_config()}
 </head>
-<body class="page-home{'' if path == "index.html" else ' page-inner'}">
+<body data-thanks-url="{mounted_path("spasibo.html")}" class="page-home{'' if path == "index.html" else ' page-inner'}">
 {header(path)}
 {body}
 {footer(path)}
@@ -2161,7 +2188,13 @@ def quick_facts(s):
     facts = [("Цена", price, name or "")]
     if dry_time(s):
         facts.append(("Сушка", dry_time(s), ""))
-    facts += [("Выезд мастера", visit_text(s), ""), ("Средства", SAFE_TEXT, "")]
+    if s["slug"] in ("divana", "matrasa"):
+        facts += [
+            ("Выезд мастера", "По записи", "По Челябинску без доплаты, за город от 350 ₽"),
+            ("Обработка запаха", "По оценке мастера", "Рассчитывается отдельно"),
+        ]
+    else:
+        facts += [("Выезд мастера", visit_text(s), ""), ("Средства", SAFE_TEXT, "")]
     return facts
 
 def quick_answer_block(s):
@@ -2201,7 +2234,7 @@ def service_faq(s):
     if dry_time(s) and "сох" not in text and "суш" not in text:
         extra_end.append(("Сколько сохнет после чистки?",
             f"Обычно {dry_time(s)}, зависит от ткани и влажности воздуха. Сушку ускоряем профессиональными турбинами."))
-    if "безопас" not in text:
+    if "безопас" not in text and s["slug"] != "matrasa":
         extra_end.append(("Безопасна ли чистка для детей и животных?",
             "Да. Работаем сертифицированными гипоаллергенными средствами, после чистки они удаляются из обивки "
             "вместе с грязью. Пока мебель сохнет, детей и животных лучше на неё не пускать."))
@@ -2756,11 +2789,17 @@ def render_index():
     path = "index.html"
     h = home_parts()
     body = h["hero"] + h["wyvodim"] + quiz_block(bento=True) + h["services"] + h["process"] + h["benefits"] + h["districts"] + h["reviews"] + h["order"] + h["faq"]
+    body = body.replace(
+        "Выберите свою услугу, чтобы увидеть подробности процесса, типичные загрязнения и точные цены.",
+        f'Посмотрите цены и условия <a href="{service_filename("divana")}">химчистки диванов</a> '
+        f'и <a href="{service_filename("matrasa")}">чистки матрасов</a> на дому.',
+        1,
+    )
     schemas = [organization_schema(), website_schema(), local_business_schema()]
     return path, page_shell(
         path,
-        "Химчистка мебели и диванов на дому в Челябинске | " + SITE["short_name"],
-        "Выездная химчистка мебели в Челябинске: диваны, матрасы, стулья, кухонные уголки. Мастер приедет в день заявки, гарантия результата.",
+        "Химчистка мягкой мебели на дому в Челябинске | Чистка74",
+        "Выездная химчистка мягкой мебели в Челябинске. Чистим диваны, матрасы, стулья и кухонные уголки. По городу выезд без доплаты. Рассчитаем стоимость по фото.",
         body,
         schemas,
     )
@@ -2784,6 +2823,7 @@ def render_uslugi():
     grid = f"""
 <section class="section">
   <div class="container">
+    <h2 class="visually-hidden">Виды химчистки</h2>
     <div class="grid grid-3">
       {"".join(service_card(s) for s in MAIN_SERVICES)}
     </div>
@@ -2900,14 +2940,14 @@ def render_ceny():
     body = (
         breadcrumbs_html(breadcrumbs)
         + hero
-        + f'<section class="section"><div class="container">{callout}{price_updated_line()}{tables}</div></section>'
+        + f'<section class="section"><div class="container">{callout}{price_updated_line()}<h2 class="visually-hidden">Прайс по услугам</h2>{tables}</div></section>'
         + home_parts()["order"]
     )
     schemas = [breadcrumb_schema(breadcrumbs), webpage_schema(path, "Цены на химчистку мебели в Челябинске"), offer_catalog_schema(MAIN_SERVICES)]
     return path, page_shell(
         path,
-        "Цены на химчистку мебели в Челябинске — прайс-лист 2026 | " + SITE["short_name"],
-        "Актуальные цены на выездную химчистку мебели в Челябинске: диваны, матрасы, стулья, кухонные уголки, офисная мебель, мебель для кафе и бизнеса, мебель.",
+        "Цены на химчистку мебели в Челябинске — прайс | Чистка74",
+        "Прайс на химчистку диванов, матрасов, стульев и уголков в Челябинске. Матрасы считаем за сторону. Выезд по городу без доплаты, за город от 350 ₽.",
         body,
         schemas,
     )
@@ -2929,6 +2969,7 @@ def render_kontakty():
 </section>
 """
     info_cards = f"""
+<h2 class="visually-hidden">Каналы связи</h2>
 <div class="grid grid-4">
   <div class="card"><div class="service-icon">{icon("phone",22)}</div><h3>Телефон</h3><p><a href="tel:{SITE["phone_tel"]}">{SITE["phone_display"]}</a></p></div>
   <div class="card"><div class="service-icon"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="26" height="26"></div><h3>Telegram</h3><p><a href="{SITE["telegram"]}" target="_blank" rel="noopener">Написать в Telegram</a></p></div>
@@ -3373,9 +3414,9 @@ def render_karta():
     total = sum(len(items) for _, items in groups) + 1
     cards = []
     for title, items in groups:
-        links = "".join(f'<li><a href="{href}">{esc(label)}</a><span class="sm-url">/{esc("" if href == "index.html" else href.removesuffix(".html"))}</span></li>' for href, label in items)
+        links = "".join(f'<li><a href="{href}">{esc(label)}</a><span class="sm-url">/{esc(public_path(href).lstrip("/"))}</span></li>' for href, label in items)
         cards.append(f'<div class="bento-card sm-card"><h3>{esc(title)} <span class="sm-count">{len(items)}</span></h3><ul class="sm-list">{links}</ul></div>')
-    cards.append('<div class="bento-card sm-card"><h3>Служебные <span class="sm-count">1</span></h3><ul class="sm-list"><li><a href="404.html">Страница 404</a><span class="sm-url">/404 (закрыта от индексации)</span></li></ul></div>')
+    cards.append('<div class="bento-card sm-card"><h3>Служебные <span class="sm-count">1</span></h3><ul class="sm-list"><li><a href="404.html">Страница 404</a><span class="sm-url">/404.html (закрыта от индексации)</span></li></ul></div>')
     grid = f'<div class="sm-grid">{"".join(cards)}</div>'
     return simple_page(path,
         f"Карта сайта | {SITE['short_name']}",
@@ -3390,10 +3431,13 @@ def render_karta():
 ARTICLES = [
 dict(
     slug="kak-pochistit-divan", filename="kak-pochistit-divan-v-domashnih-usloviyah.html", photo="divana",
-    related="divana", minutes=6, published="2026-11-10", updated="2026-11-10",
+    related="divana", minutes=6, published="2026-11-10", updated="2026-12-08",
     links=[("Не чистите паром пятна от крови, мочи и молока", "kak-ubrat-zapah-mochi-s-divana.html"),
            ("Кожу не мочат", "@kozhanogo-divana"),
-           ("Мастера стоит вызвать, если", "@divana")],
+           ("Мастера стоит вызвать, если", "@divana"),
+           ("чистить диван пароочистителем", STEAM_GUIDE),
+           ("моющий пылесос или вызов мастера", VACUUM_GUIDE),
+           ("убрать следы ручки и фломастера", INK_GUIDE)],
     nav="Как почистить диван в домашних условиях",
     h1="Как почистить диван в домашних условиях",
     title="Как почистить диван в домашних условиях: чем отмыть обивку без разводов | " + SITE["short_name"],
@@ -3423,8 +3467,12 @@ dict(
                 "Красное вино и сок: промокните, засыпьте солью, через 10–15 минут смахните её и обработайте пеной.",
                 "Кровь: только холодная вода. В горячей белок сворачивается, и пятно остаётся навсегда.",
                 "Жир: присыпьте крахмалом или солью, через час пропылесосьте и протрите пеной.",
-                "Шариковая ручка и маркер: ватный диск со спиртом, промакивайте от краёв к центру. На некоторых тканях спирт снимает краску, так что сначала проверьте его на скрытом участке.",
+                "Ручка и маркер: сначала промокните свежие чернила белой салфеткой. Как убрать следы ручки и фломастера, зависит от обивки и типа чернил.",
                 "Воск и пластилин: приложите лёд в пакете, отколите застывшие куски, остатки снимите тёплым утюгом через бумажную салфетку."]),
+        ("h2", "Как ухаживать за велюровым диваном"),
+        ("p", "Соберите пыль мягкой мебельной насадкой по направлению ворса. Если ярлык разрешает влажный уход, проверьте средство на скрытом участке и оцените цвет после высыхания. Жёсткая щётка и растирание могут изменить вид ворса."),
+        ("h2", "Когда пригодится оборудование"),
+        ("p", "Перед тем как чистить диван пароочистителем, проверьте, допускается ли пар для вашей обивки. Если нужен моющий пылесос или вызов мастера, сравните способы по состоянию ткани, типу пятна и времени на сушку."),
         ("h2", "Как сушить"),
         ("p", "Откройте окно или включите вентилятор и не садитесь на диван, пока он не высохнет: на влажной ткани остаются вмятины и следы от одежды. Фен с горячим воздухом и обогреватель рядом могут посадить ткань."),
         ("h2", "Чего не делать"),
@@ -3501,8 +3549,8 @@ dict(
 ),
 dict(
     slug="kak-ubrat-zapah-mochi", filename="kak-ubrat-zapah-mochi-s-divana.html", photo="nepriyatnogo-zapaha",
-    related="zapaha-mochi", minutes=5, published="2026-11-10", updated="2026-11-10",
-    links=[("Как не оставить сырость в матрасе", None),
+    related="zapaha-mochi", minutes=5, published="2026-11-10", updated="2026-12-08",
+    links=[("как почистить матрас дома", MATTRESS_GUIDE), ("Как не оставить сырость в матрасе", None),
            ("Собачья моча пахнет сильнее детской и слабее кошачьей", "kak-ubrat-zapah-koshachej-mochi.html"),
            ("Пятно на матрасе выводится", "@matrasa"),
            ("Мастер обрабатывает место энзимным составом", "@zapaha-mochi")],
@@ -3537,6 +3585,7 @@ dict(
                 "моча прошла матрас насквозь;",
                 "на диване спит ребёнок или аллергик."]),
         ("p", "Мастер обрабатывает место энзимным составом, вытягивает его экстрактором вместе с остатками мочи из наполнителя и чистит всю поверхность от шва до шва. Отдушками запах мы не перекрываем."),
+        ("p", "Если нужно узнать, как почистить матрас дома от пыли и обычных пятен, смотрите отдельное руководство по уходу за матрасом."),
     ],
     faq=[
         ("Чем убрать запах мочи с дивана в домашних условиях?", "Ферментным средством от запаха мочи. Если его нет, подойдёт слабый раствор уксуса, а после высыхания сода. Пароочиститель и горячую воду не используйте."),
@@ -3546,18 +3595,27 @@ dict(
     ],
 ),
 ]
+ARTICLES.extend(SEO_ARTICLES)
+NEW_ARTICLE_FILENAMES = {article["filename"] for article in SEO_ARTICLES}
+ARTICLE_FILENAMES = {article["filename"] for article in ARTICLES}
+
 ARTICLE_BY_RELATED = {}
 for _a in ARTICLES:
     ARTICLE_BY_RELATED.setdefault(_a["related"], []).append(_a)
 
-ARTICLE_ICONS = {"divana": "sofa", "zapaha-koshki": "nodrop", "zapaha-mochi": "bed"}
+ARTICLE_ICONS = {"divana": "sofa", "zapaha-koshki": "nodrop", "zapaha-mochi": "bed", "matrasa": "bed", "pyatna-zapahi": "spark"}
 
 def article_cards(items):
     return info_cards([(ARTICLE_ICONS.get(a["related"], "spark"), a["nav"], a["card"], a["filename"], "Читать статью") for a in items])
 
 def articles_panel(slug):
     """Блок «Полезные статьи» на странице услуги."""
-    items = ARTICLE_BY_RELATED.get(slug)
+    if slug == "divana":
+        items = [a for a in ARTICLES if a["related"] != "matrasa"]
+    elif slug == "matrasa":
+        items = ARTICLE_BY_RELATED["matrasa"] + ARTICLE_BY_RELATED["zapaha-mochi"]
+    else:
+        items = ARTICLE_BY_RELATED.get(slug)
     if not items:
         return ""
     return bento_panel("Статьи", "Полезно почитать", article_cards(items))
@@ -3612,10 +3670,14 @@ def render_article(a):
     bc = [("Главная", "index.html"), ("Статьи", "stati.html"), (a["nav"], None)]
     s = SERVICE_BY_SLUG[a["related"]]
     body_html, toc = render_article_body(a["body"], a.get("links", ()))
+    price_context = (
+        "Цена от 400 ₽ относится к чистке одной стороны детского матраса."
+        if s["slug"] == "matrasa" else "Время выезда согласуем при заказе, цену назовём до начала работ."
+    )
     service_card_html = f"""<div class="bento-card article-cta">
         <div class="why-icon">{gicon(ARTICLE_ICONS.get(a["related"], "spark"), 28)}</div>
         <h3>{esc(s["nav"])} от {esc(s["price_from"])} ₽</h3>
-        <p>Время выезда согласуем при заказе, цену назовём до начала работ.</p>
+        <p>{esc(price_context)}</p>
         <a class="btn btn-primary btn-block" href="#zayavka">Оставить заявку</a>
         <a class="info-card-link" href="{service_filename(s["slug"])}">Подробнее об услуге {icon("chevron", 15)}</a>
       </div>"""
@@ -3650,23 +3712,30 @@ def render_stati():
 # 14. СБОРКА САЙТА
 # =========================================================================
 def main():
+    parser = argparse.ArgumentParser(description="Сборка статического сайта")
+    parser.add_argument("--target", choices=DEPLOYMENTS, default="github")
+    parser.add_argument("--noindex", action="store_true", help="Закрыть страницы тестовой сборки от индексации")
+    args = parser.parse_args()
+    SITE["domain"] = DEPLOYMENTS[args.target]
+    SITE["noindex"] = args.noindex
     os.makedirs(OUT, exist_ok=True)
-    os.makedirs(os.path.join(OUT, "assets", "css"), exist_ok=True)
-    os.makedirs(os.path.join(OUT, "assets", "js"), exist_ok=True)
-
-    # Удаляем ранее сгенерированные html-страницы (на случай переименования слагов),
-    # ассеты в assets/ не трогаем.
-    for stale in glob.glob(os.path.join(OUT, "*.html")):
-        os.remove(stale)
+    try:
+        with open(LASTMOD_FILE, encoding="utf-8") as f:
+            known = json.load(f)
+    except (OSError, ValueError):
+        known = {}
 
     all_paths = []
 
     page_hashes = {}
 
     def write(path, content):
-        content = clean_links(typograf(content))
+        content = clean_links(typograf(content), path)
+        content = re.sub(r"(?m)^[ \t]+$", "", content)
         page_hashes[path] = hashlib.sha1(re.sub(r"\?v=[0-9a-f]+", "", content).encode("utf-8")).hexdigest()
-        with open(os.path.join(OUT, path), "w", encoding="utf-8") as f:
+        destination = Path(OUT, output_file(route(path)))
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("w", encoding="utf-8") as f:
             f.write(content)
         all_paths.append(path)
         print_done(path)
@@ -3700,11 +3769,6 @@ def main():
     # lastmod — дата, когда содержимое страницы последний раз реально менялось,
     # а не дата сборки (иначе поисковики перестают доверять этому полю).
     today = date.today().isoformat()
-    try:
-        with open(LASTMOD_FILE, encoding="utf-8") as f:
-            known = json.load(f)
-    except (OSError, ValueError):
-        known = {}
     lastmod = {}
     for p in all_paths:
         old_entry = known.get(p)
@@ -3714,9 +3778,32 @@ def main():
             lastmod[p] = {"hash": page_hashes[p], "date": today}
     with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
         json.dump(lastmod, f, ensure_ascii=False, indent=1, sort_keys=True)
+    # Сохраняем старые тестовые адреса как статические переходы.
+    for legacy in sorted(set(known) | set(all_paths)):
+        if legacy in ("index.html", "404.html"):
+            continue
+        old_file = Path(OUT, legacy)
+        if legacy in all_paths and args.target == "github" and legacy not in NEW_ARTICLE_FILENAMES:
+            target = mounted_path(legacy)
+            canonical = url(legacy)
+            old_file.write_text(f"""<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<title>Страница переехала</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{canonical}">
+<meta http-equiv="refresh" content="0; url={target}">
+<p><a href="{target}">Перейти на новый адрес</a></p>
+<script>location.replace({json.dumps(target)} + location.search + location.hash);</script>
+</html>
+""", encoding="utf-8")
+        elif old_file.is_file():
+            old_file.unlink()
+        if legacy not in all_paths:
+            Path(OUT, output_file(route(legacy))).unlink(missing_ok=True)
+
     # Подставляем настоящую дату изменения на место меток LASTMOD_ISO / LASTMOD_RU
     for p in all_paths:
-        fp = os.path.join(OUT, p)
+        fp = os.path.join(OUT, output_file(route(p)))
         with open(fp, encoding="utf-8") as f:
             content = f.read()
         if LASTMOD_ISO in content or LASTMOD_RU in content:

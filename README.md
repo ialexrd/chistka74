@@ -4,7 +4,7 @@
 
 ## Публикация
 
-GitHub Pages публикует содержимое `site/` по адресу https://ialexrd.github.io/chistka74/. Workflow: `.github/workflows/pages.yml`. Файлы `.html` используются в адресах и canonical, чтобы ссылки работали на GitHub Pages.
+GitHub Pages публикует содержимое `site/` по адресу https://ialexrd.github.io/chistka74/. Workflow: `.github/workflows/pages.yml`. Обычные страницы имеют чистые адреса со слешем. Статьи размещаются в `/stati/`. В папке `site/` каждый такой адрес обслуживается своим `index.html`. Старые тестовые адреса используют статические переходы.
 
 ## Контакты и цены
 
@@ -17,7 +17,7 @@ GitHub Pages не запускает PHP. Форма на этом сайте к
 `generate.py` формирует страницы в `site/`. Для пересборки нужен Python 3.12+ и Pillow:
 
 ```sh
-python3 generate.py
+python3 generate.py --target github
 ```
 
-Свой домен пока не подключён. Перед подключением chistka74.ru нужно изменить `SITE["domain"]` в `generate.py` и заново собрать сайт.
+Для проверки основной версии используйте `python3 generate.py --target production`. Эта сборка использует chistka74.ru и адреса без префикса проекта. Режим `--target github --noindex` добавляет директиву noindex, сохраняя возможность обхода. Сборка без `--noindex` сохраняет текущую политику индексации. Перед публикацией любой сборки сверяйте выбранное окружение.

@@ -110,7 +110,7 @@
       successBox.classList.add('show');
       if (ok) {
         // После успешной отправки — на страницу благодарности (сначала отдаём цель в Метрику)
-        goal('lead_form', { form: data.form }, function () { location.href = '/spasibo'; });
+        goal('lead_form', { form: data.form }, function () { location.href = document.body.dataset.thanksUrl; });
         successBox.textContent = 'Спасибо! Мы свяжемся с вами, чтобы уточнить детали и рассчитать стоимость.';
         if (form && form.hasAttribute('data-order-form')) form.reset();
       } else {
