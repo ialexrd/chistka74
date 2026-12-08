@@ -2524,7 +2524,7 @@ def home_parts():
 <section class="hero hero-main">
   <div class="container">
     <div class="hero-banner">
-      {hero_picture("assets/img/vyezdnaya-himchistka-mebeli-chistka74", "Мастер выездной химчистки чистит кресло у клиента дома")}
+      {hero_picture("assets/img/vyezdnaya-himchistka-mebeli-chistka74-forma", "Мастер Чистка74 чистит кресло у клиента дома")}
       <div class="hero-banner-body">
         <span class="eyebrow">{icon("mappin", 15)} {esc(SITE["city"])} и область</span>
         <h1>Выездная химчистка мягкой мебели в Челябинске</h1>
