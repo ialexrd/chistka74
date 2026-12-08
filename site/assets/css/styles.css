@@ -1038,6 +1038,7 @@ html{ touch-action: manipulation; }
 .btn-primary,.svc-btn{background:#ffe000;color:#181818}
 .btn-primary:hover,.svc-btn:hover,.svc-card:hover .svc-btn{background:#efcb00;color:#181818}
 .btn-accent{background:#ffe000;color:#181818}
+.main-nav a[aria-current="page"],.sub-nav a[aria-current="page"]{color:#111}
 .footer-logo img{background:#fff;padding:6px;border-radius:4px;width:160px;height:auto}
 .site-footer a.btn-green{background:#ffe000;color:#181818}
 .site-footer a.btn-green:hover{background:#efcb00;color:#181818;text-decoration:none}
