@@ -2075,8 +2075,8 @@ def service_hero(s, crumbs=None):
         <h1>{esc(s["h1"])}</h1>
         <p class="hero-lead">{esc(s["lead"])}</p>
         {hero_cta()}
+        {hero_trust()}
       </div>
-      {hero_trust()}
     </div>
   </div>
 </section>
@@ -2497,8 +2497,8 @@ def home_parts():
         <h1>Выездная химчистка мягкой мебели в Челябинске</h1>
         <p class="hero-lead">Чистим диваны, матрасы, кресла, стулья и кухонные уголки прямо у вас дома — без вывоза мебели. Свой профессиональный экстракционный пылесос, сертифицированная химия, возможен выезд в день заказа.</p>
         {hero_cta()}
+        {hero_trust()}
       </div>
-      {hero_trust()}
     </div>
   </div>
 </section>
