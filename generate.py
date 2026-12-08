@@ -1904,15 +1904,15 @@ def quiz_block(preselect=None, bento=False):
 """
 
 def hero_cta(order_href="#zayavka"):
-    """Кнопки первого экрана: расчёт, звонок и мессенджеры сети."""
+    """Кнопки расчёта и звонка, иконки мессенджеров сети."""
     return f"""
       <div class="hero-cta-row">
         <a href="{order_href}" class="btn btn-primary" data-popup-order>{PRICE_CTA}</a>
         <a href="tel:{SITE["phone_tel"]}" class="btn btn-ghost hero-call" data-track-call>{icon("phone", 18)} Позвонить</a>
         <div class="hero-messengers">
-          <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="24" height="24"> Telegram</a>
-          <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="" width="24" height="24"> MAX</a>
-          <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-vk.svg")}" alt="" width="24" height="24"> ВКонтакте</a>
+          <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="hero-messenger" aria-label="Написать в Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="45" height="45"></a>
+          <a href="{SITE["max"]}" target="_blank" rel="noopener" class="hero-messenger" aria-label="Написать в MAX"><img src="{asset("assets/img/icon-max.png")}" alt="" width="45" height="45"></a>
+          <a href="{SITE["vk"]}" target="_blank" rel="noopener" class="hero-messenger" aria-label="Написать во ВКонтакте"><img src="{asset("assets/img/icon-vk.svg")}" alt="" width="45" height="45"></a>
         </div>
       </div>"""
 
