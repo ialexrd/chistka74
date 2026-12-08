@@ -1918,11 +1918,11 @@ def hero_cta(order_href="#zayavka"):
       </div>"""
 
 def hero_trust():
-    """Три преимущества в широкой нижней части первого экрана."""
+    """Компактные преимущества под кнопками первого экрана."""
     return f"""<div class="hero-trust" aria-label="Наши преимущества">
-  <div class="trust-item"><span class="dot">{icon("shield", 58)}</span><span>Гарантия<br>на работы</span></div>
-  <div class="trust-item"><span class="dot">{icon("leaf", 58)}</span><span>Гипоаллергенная<br>химия</span></div>
-  <div class="trust-item"><span class="dot">{icon("calendar", 58)}</span><span>По предварительной<br>записи</span></div>
+  <div class="trust-item"><span class="dot">{icon("shield", 30)}</span><span class="trust-label">Гарантия<br>на работы</span></div>
+  <div class="trust-item"><span class="dot">{icon("leaf", 30)}</span><span class="trust-label">Гипоаллергенная<br>химия</span></div>
+  <div class="trust-item"><span class="dot">{icon("calendar", 30)}</span><span class="trust-label">По<br>предварительной<br>записи</span></div>
 </div>"""
 
 def cta_banner(title_text="Готовы избавить мебель от пятен и запахов?", sub="Позвоните или напишите — рассчитаем стоимость и запишем мастера на удобное время."):
