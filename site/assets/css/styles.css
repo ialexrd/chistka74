@@ -322,7 +322,7 @@ button{ font-family: inherit; cursor: pointer; }
   .hero-cta-row{ justify-content:center; gap:8px; }
   .hero-cta-row .btn-primary{ flex: 1 1 100%; }
   .hero-cta-row .btn-messenger{ flex: 1 1 0; }
-  .hero-cta-row .hero-call{ display:inline-flex; flex:0 0 auto; min-width:0; padding:10px 8px; font-size:13px; }
+  .hero-cta-row .hero-call{ display:inline-flex; flex:1 1 0; min-width:0; min-height:56px; padding:14px 8px; font-size:13px; }
   .hero-cta-row .hero-call svg{ width:16px; height:16px; }
   .hero-messengers{ flex:0 0 auto; gap:8px; justify-content:flex-start; }
   .hero-photo img{ max-height: 420px; object-fit: cover; object-position: center 30%; }
